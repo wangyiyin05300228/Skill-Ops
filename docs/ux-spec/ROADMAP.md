@@ -5,7 +5,7 @@
 
 ## Phase 1 — 愿景与骨架
 
-- [ ] R01 · **Steve Jobs** — 产品愿景、"一句话说清 Workbench 是什么"、5 条以内的核心设计原则、说"不"的清单 → `00-vision.md`
+- [x] R01 · **Steve Jobs** — 产品愿景、"一句话说清 Workbench 是什么"、5 条以内的核心设计原则、说"不"的清单 → `00-vision.md`
 - [ ] R02 · **Steve Jobs** — 终端 × 渠道 × 模态矩阵；界定首发场景，砍掉非核心 → `01-scope-matrix.md`
 - [ ] R03 · **Don Norman** — 心智模型、可供性、反馈与映射；用户画像（员工/管理者/客户/家庭成员） → `02-personas-mental-models.md`
 - [ ] R04 · **服务设计师（Marc Stickdorn 视角）** — 端到端用户旅程地图：发现 → 发起 → 委托 Agent → 等待 → 确认 → 交付 → 追溯 → `03-user-journeys.md`
