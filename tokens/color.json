@@ -200,8 +200,8 @@
       "border": { "$type": "color", "$value": "#14181F" },
       "accent": { "$type": "color", "$value": "#172C4D" }
     },
-    "tvDarkroom": {
-      "$description": "Neutral darkroom canvas for family co-viewing of spatial renders without color cast (SCOPE-013, VIS-009).",
+    "tv": {
+      "$description": "Neutral darkroom canvas for family co-viewing of spatial renders without color cast (SCOPE-013, VIS-009). Renamed from mode.tvDarkroom in R09 to match tokens/typography.json mode.tv.",
       "canvas": { "$type": "color", "$value": "#121417" },
       "labelFg": { "$type": "color", "$value": "#E5E9F0" },
       "labelBg": { "$type": "color", "$value": "rgba(18, 20, 23, 0.72)" }

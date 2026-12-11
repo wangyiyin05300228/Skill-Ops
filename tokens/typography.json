@@ -212,12 +212,13 @@
       "diameter": { "$type": "dimension", "$value": "6px", "$description": "Quiet status dot paired with text for action/progress/receded tones (VIS-006)." }
     },
     "cliSymbol": {
-      "$description": "Minimal monochrome Unicode symbols shared by CLI/TUI and plain-text channel fallbacks (VIS-010, COLOR-010).",
+      "$description": "Minimal monochrome Unicode symbols shared by CLI/TUI and plain-text channel fallbacks (ICON-002, COLOR-010).",
       "action": { "$type": "string", "$value": "●" },
       "progress": { "$type": "string", "$value": "○" },
       "positive": { "$type": "string", "$value": "✓" },
       "warning": { "$type": "string", "$value": "!" },
       "danger": { "$type": "string", "$value": "×" },
+      "terminated": { "$type": "string", "$value": "·" },
       "receded": { "$type": "string", "$value": "·" }
     }
   }

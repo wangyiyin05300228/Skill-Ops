@@ -224,3 +224,4 @@ R06（[`05-visual-language.md`](05-visual-language.md)）确立了「最多 3 �
 | 日期 | 轮次 | 变更 |
 | --- | --- | --- |
 | 2026-12-10 | R08 | 初版：确立零下载系统原生中英混排字体栈与等宽字体栈；强制金额、任务编号与 CAD 尺寸使用 `tabular-nums` 及防折行；定义 6 阶语义字号（映射 R06 三阶层级、WCAG 2.2 AA 大字阈值与飞书 `text_size`）及中文 `12px` 硬底线、三阶字重；遵循 W3C CLREQ 确立中英混排间距与禁用中文斜体；补充施工现场（`mode.onsite`）、电视 3 米（`mode.tv`）、手表与 CLI East Asian Width 排版适配；建立统一 24px 几何线框图标规范、禁止装饰图标与结构化彩色 Emoji、定义 5 语气状态圆点/轮廓图标双重编码，以及 GB/T 4728 / IEC 60617 工程符号隔离域；产出 `TYPO-001`~`005`、`ICON-001`~`004` 与 `tokens/typography.json` |
+| 2026-12-10 | R09 | Dieter Rams 十原则审减：在 `tokens/typography.json` 的 `icon.cliSymbol` 补齐 `terminated`（`·`）以与 `tokens/color.json` 完整对齐，并更新 `VIS-010` 废弃后的引用为 `ICON-002`；全部 `TYPO-001`~`005` 与 `ICON-001`~`004` 经审查无冗余，全数保留 |

@@ -4,6 +4,34 @@
 
 ---
 
+## R09 · 2026-12-10 19:40 PST · Dieter Rams · 用「好设计十原则」审查 R01–R08，删减冗余并消除跨章冲突
+
+> "Weniger, aber besser（更少，但更好）。好的规范如同好的设计，克制、诚实、彻底到最后一个细节——能用一条规则说清的绝不写两条，互相打架的令牌必须当场拆掉。"
+
+- **关键决策**
+  - **十原则通审 `00-` 至 `07-` 共 99 条规则，标废 10 条冗余规则（现存 89 条活规则，零静默删除、零需求丢失）**：
+    - `SCOPE-017`（H02 过渡条款）→ `Deprecated`，替代：`IA-002` + `IA-003` + `IA-005` + `IA-013` + `PRIN-005`。
+    - `MENTAL-011`（H01 空间绑版本）→ `Deprecated`，替代：`JOURNEY-007` + `IA-003` + `IA-010` + `VIS-009`（效果图与确认记录绑版本并入 `JOURNEY-007`）。
+    - `JOURNEY-002`（R04 触点桥接）→ `Deprecated`，替代：`VISION-001` + `IA-005`。
+    - `JOURNEY-003`（委托回执）→ `Deprecated`，替代：`JOURNEY-004` + `MENTAL-005` + `IA-003`（委托首帧回执并入 `JOURNEY-004`）。
+    - `JOURNEY-009`（终点具体结果）→ `Deprecated`，替代：`JOURNEY-001`（具体结果收尾并入 MUST 级 `JOURNEY-001`）。
+    - `JOURNEY-010`（终态追溯）→ `Deprecated`，替代：`IA-008` + `IA-011`（终态后决定记录与凭证追溯并入 `IA-008`）。
+    - `VIS-010`（物理表面总述）→ `Deprecated`，替代：`VIS-001` + `COLOR-010` + `TYPO-005` + `ICON-002`（CLI 禁繁复 ASCII 边框盒并入 `VIS-001`）。
+    - `COLOR-002`（宿主卡片谦让）→ `Deprecated`，替代：`COLOR-001` + `PRIN-004`（合并入 `COLOR-001` 防割裂）。
+    - `COLOR-005`（旧卡灰态可读）→ `Deprecated`，替代：`VIS-007` + `COLOR-004` + `COLOR-006`（与 `VIS-007` 收口合一）。
+    - `COLOR-008`（布线双重编码）→ `Deprecated`，替代：`COLOR-007` + `COLOR-006`（合并入 `COLOR-007` 让电气布线规则在一处完整可读）。
+  - **消除 `VIS-007` vs `COLOR-005` 与 `tokens/surface.json` 的真实冲突（原则 #6 诚实、#8 彻底到细节）**：原 `tokens/surface.json` 中的 `opacity.secondary (0.72)`、`opacity.tertiary (0.52)` 及 `opacity.receded (0.60)` 用于文字时会破坏 WCAG 2.2 AA（`COLOR-006`）或与 `tokens/color.json` 的不透明 AA 灰阶双重变淡。本轮明确：`surface.*.textReceded` / `textTertiary` 负责全部文字退让，严禁对文字叠加 CSS `opacity`；`tokens/surface.json` 移除 `opacity.secondary`/`tertiary`，保留 `opacity.receded (0.60)` 专用于旧版效果图/媒体。
+  - **统一跨 Token 文件命名与补齐缺口**：将 `tokens/color.json`（及 `06-color.md`、`SKILL.md`）中的 `mode.tvDarkroom` 统一改名为 `mode.tv`，与 `tokens/typography.json` 的 `mode.onsite` / `mode.tv` 一一对应；在 `tokens/typography.json` 的 `icon.cliSymbol` 补齐 `terminated`（`·`）以完整覆盖 5 语气 + 3 子级。
+  - **清扫跨章旧标签与过时引用**：完成 R05 留给 R09 的全正文按钮标签清扫（`01-`、`03-` 中的 `[详情]` → `[查看详情]`、`[我有意见]` → `[提意见]`）；精简 `SCOPE-015` 聚焦按角色默认视图层（与 `MENTAL-012` 解耦）；更新 `MENTAL-013` 指向已落地的 `tokens/color.json` 与 `tokens/typography.json` `mode.onsite`。
+  - **同步精简 `skills/workbench-ux/SKILL.md`（v0.9.0）**：从活跃规则表中移除 10 条已废弃规则、收紧合并后的权威规则文案，并在规则表下方附单行 `Superseded rule IDs` 对照索引，确保开发者与 Agent 不再看到重复规则。
+- **变更文件**：`docs/ux-spec/01-scope-matrix.md`、`docs/ux-spec/02-personas-mental-models.md`、`docs/ux-spec/03-user-journeys.md`、`docs/ux-spec/04-information-architecture.md`、`docs/ux-spec/05-visual-language.md`、`docs/ux-spec/06-color.md`、`docs/ux-spec/07-typography-iconography.md`、`tokens/surface.json`、`tokens/color.json`、`tokens/typography.json`、`skills/workbench-ux/SKILL.md`（v0.9.0）、`docs/ux-spec/ROADMAP.md`（勾选 R09）、`docs/ux-spec/ITERATION_LOG.md`
+- **待议问题（需要人类输入）**
+  1. **R01–R08 遗留未决项收口提醒**：R09 审减本身没有引入新分歧，但前面轮次仍有几项高影响待议问题尚未获人类确认（R04 到账回执方式、R05 编号格式与 CLI 命令名 `wb` vs `agent wb`、R07 是否允许租户白标覆写 `brand.primary`、R08 开源图标库 Lucide/Phosphor 选型与是否允许按需加载拉丁子集 `Inter`）。建议在进入 Phase 3/4 工程落地前集中批复一次，避免后续章节反复返工。
+  2. **旧卡旧图降透明度策略（延续 R06 待议 2）**：本轮已明确旧卡文字禁止用 `opacity`（改用不透明 AA `textReceded`），仅对旧版效果图保留 `opacity.receded (0.60)`。是否确认旧图保留 0.60 降权，还是希望旧图维持原色仅靠「已由 vN 替代」横幅区分？
+- **交接给 R10（布局系统工程师 · Phase 3 框体与组件）**：Phase 1–2 基线已清扫完毕（89 条无重复活规则 + 3 份命名对齐的 Token 文件）。请在 `08-layout-frames.md` + `tokens/spacing.json` 中承接：① 沿用统一的物理模式命名 `mode.onsite`、`mode.tv`、`mode.watch`（与 `color.json` / `typography.json` 严格对齐），量化 `MENTAL-013` 留待 R10 的现场模式触控目标与间距；② 定义各终端框体（手表 / 手机 / 平板 / PC / 会议室大屏 / 电视 / 车机 / 音箱无屏）的网格、断点、安全区与卡片内边距（落实 `VIS-003` 留白优先、`VIS-002` 同心圆角 `lg 12px → md 8px → sm 6px`）；③ 吸收 HUMAN FEEDBACK #2 中 R10 的要求：Web 信息层级与骨架屏、TUI 焦点、滚动边界、不刷屏（且遵守 `VIS-001` 禁繁复 ASCII 边框盒与 `TYPO-005` 窄终端竖排降级）。
+
+---
+
 ## R08 · 2026-12-10 19:29 PST · 字体与图标设计师 · 中英混排字体栈、字号阶梯、多媒介排版与图标/工程符号体系
 
 > "好的排版在被读完之前不会让你注意到它的存在；好的图标在文字之前给出方向，却从不替代文字讲不清的事。当一块屏幕里同时装着中文事由、英文编号 `EXP-261210-0042` 和报销金额 `¥45.00`，真正的专业感来自毫厘不差的基线、对齐的数字和克制的线条。"

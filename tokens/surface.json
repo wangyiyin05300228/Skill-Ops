@@ -63,10 +63,9 @@
     "emphasis": { "$type": "dimension", "$value": "2px", "$description": "Focus rings and high-contrast on-site mode outlines (MENTAL-013)" }
   },
   "opacity": {
-    "primary": { "$type": "number", "$value": 1.0, "$description": "Active focal content and controls" },
-    "secondary": { "$type": "number", "$value": 0.72, "$description": "Supporting facts, breadcrumbs, and secondary metadata" },
-    "tertiary": { "$type": "number", "$value": 0.52, "$description": "Location line separators and quiet timestamps (final AA contrast verified in R19)" },
-    "receded": { "$type": "number", "$value": 0.60, "$description": "Superseded card body/media stepped back while remaining legible (VIS-007)" },
+    "$description": "Applied to media and non-text controls ONLY (R09 Rams audit). Never use opacity for text hierarchy or superseded card text — use AA-verified opaque surface.*.textSecondary / textTertiary / textReceded in tokens/color.json instead.",
+    "primary": { "$type": "number", "$value": 1.0, "$description": "Active focal media and controls" },
+    "receded": { "$type": "number", "$value": 0.60, "$description": "Superseded card media/renders stepped back while remaining recognizable (VIS-007). Never stack on text." },
     "disabled": { "$type": "number", "$value": 0.38, "$description": "Disabled controls when host platform cannot remove them" }
   },
   "visualTone": {
