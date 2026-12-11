@@ -16,7 +16,7 @@
 
 ## Phase 2 — 视觉语言
 
-- [ ] R06 · **Jony Ive** — 视觉哲学、材质感、留白与层级 → `05-visual-language.md`
+- [x] R06 · **Jony Ive** — 视觉哲学、材质感、留白与层级 → `05-visual-language.md`
 - [ ] R07 · **色彩专家（Josef Albers 视角）** — 配色系统：品牌色、中性色、语义色、亮/暗模式、与飞书/微信/WhatsApp 原生色共存；为电气布线行业色（相线 / 零线 / 地线、强电 / 弱电）预留专用色板，不与品牌色、语义色冲突 → `06-color.md` + `tokens/color.json`
 - [ ] R08 · **字体与图标设计师** — 中英混排字体栈、字号阶梯、图标风格 → `07-typography-iconography.md` + `tokens/typography.json`
 - [ ] R09 · **Dieter Rams** — 用"好设计十原则"审查 R01–R08，删减冗余 → 修订既有章节

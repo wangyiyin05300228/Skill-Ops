@@ -1,0 +1,100 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Workbench UX surface, elevation, concentric radius, opacity, and 5-tone state mapping tokens (R06 Jony Ive). Concrete color values are assigned in tokens/color.json (R07), typography in tokens/typography.json (R08), and spacing grid in tokens/spacing.json (R10).",
+  "surface": {
+    "s0_canvas": {
+      "$type": "string",
+      "$value": "canvas",
+      "$description": "Base background layer (chat stream or page backdrop). Inherits host IM canvas inside messaging apps."
+    },
+    "s1_surface": {
+      "$type": "string",
+      "$value": "surface",
+      "$description": "Primary content layer (card body, task page sheet). Uses 1px hairline border or host native card container; no custom drop shadow inside IM cards."
+    },
+    "s2_overlay": {
+      "$type": "string",
+      "$value": "overlay",
+      "$description": "Floating temporary layer (confirm modal, return-reason sheet, dropdown, lightbox). Uses soft diffused shadow in light mode and elevated luminance + 1px border in dark mode."
+    }
+  },
+  "elevation": {
+    "s0": {
+      "light": {
+        "shadow": { "$type": "string", "$value": "none" },
+        "border": { "$type": "string", "$value": "none" }
+      },
+      "dark": {
+        "shadow": { "$type": "string", "$value": "none" },
+        "border": { "$type": "string", "$value": "none" }
+      }
+    },
+    "s1": {
+      "light": {
+        "shadow": { "$type": "string", "$value": "none" },
+        "borderWidth": { "$type": "dimension", "$value": "1px" }
+      },
+      "dark": {
+        "shadow": { "$type": "string", "$value": "none" },
+        "borderWidth": { "$type": "dimension", "$value": "1px" }
+      }
+    },
+    "s2": {
+      "light": {
+        "shadow": { "$type": "string", "$value": "0 8px 24px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.06)" },
+        "borderWidth": { "$type": "dimension", "$value": "1px" }
+      },
+      "dark": {
+        "shadow": { "$type": "string", "$value": "0 8px 24px rgba(0, 0, 0, 0.40)" },
+        "borderWidth": { "$type": "dimension", "$value": "1px" }
+      }
+    }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": "0px" },
+    "xs": { "$type": "dimension", "$value": "4px", "$description": "Micro status tags and badges" },
+    "sm": { "$type": "dimension", "$value": "6px", "$description": "Buttons and input controls" },
+    "md": { "$type": "dimension", "$value": "8px", "$description": "Inner media thumbnails, renders, and callout blocks (concentric inside lg)" },
+    "lg": { "$type": "dimension", "$value": "12px", "$description": "Cards, sheets, and S2 overlays (when not constrained by host IM card radius)" },
+    "full": { "$type": "dimension", "$value": "9999px", "$description": "Status dots and minimal corner pills" }
+  },
+  "border": {
+    "hairline": { "$type": "dimension", "$value": "1px", "$description": "Default structural border for S1/S2 and secondary buttons" },
+    "emphasis": { "$type": "dimension", "$value": "2px", "$description": "Focus rings and high-contrast on-site mode outlines (MENTAL-013)" }
+  },
+  "opacity": {
+    "primary": { "$type": "number", "$value": 1.0, "$description": "Active focal content and controls" },
+    "secondary": { "$type": "number", "$value": 0.72, "$description": "Supporting facts, breadcrumbs, and secondary metadata" },
+    "tertiary": { "$type": "number", "$value": 0.52, "$description": "Location line separators and quiet timestamps (final AA contrast verified in R19)" },
+    "receded": { "$type": "number", "$value": 0.60, "$description": "Superseded card body/media stepped back while remaining legible (VIS-007)" },
+    "disabled": { "$type": "number", "$value": 0.38, "$description": "Disabled controls when host platform cannot remove them" }
+  },
+  "visualTone": {
+    "$description": "Maps the 16 state dictionary v1 keys (IA-005) to 5 visual tones. R07 binds concrete light/dark colors and Feishu header templates to these 5 tones.",
+    "action": {
+      "$type": "string",
+      "$value": "tone.action",
+      "$description": "Requires current viewer's decision: awaiting_confirmation (actor), awaiting_approval (actor), returned (actor, with mild caution cue)."
+    },
+    "progress": {
+      "$type": "string",
+      "$value": "tone.progress",
+      "$description": "Calm in-progress state: received, working, approved, paying, changes_requested, confirmed, site_issue (others), and awaiting_* for non-actors."
+    },
+    "positive": {
+      "$type": "string",
+      "$value": "tone.positive",
+      "$description": "Settled successful completion: paid, built."
+    },
+    "caution": {
+      "$type": "string",
+      "$value": "tone.caution",
+      "$description": "Exception or termination: failed, site_issue (actor), withdrawn (neutral-terminated), voided (neutral-terminated)."
+    },
+    "receded": {
+      "$type": "string",
+      "$value": "tone.receded",
+      "$description": "Superseded version or card: superseded. Neutral header, receded body, only [查看 vN] stays prominent."
+    }
+  }
+}
