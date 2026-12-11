@@ -1,0 +1,188 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Workbench UX motion tokens: productive durations, cubic-bezier easings, behavioral timing thresholds, transition presets, and physical/accessibility mode overrides (R17 Motion Designer). Mode keys (mode.onsite, mode.tv, mode.watch, mode.reducedMotion, mode.hostIm, mode.cli) align strictly with tokens/color.json, tokens/typography.json, and tokens/spacing.json.",
+  "duration": {
+    "$description": "5-step productive motion scale + instant 0ms. Routine UI transitions MUST NOT exceed 400ms; exit transitions are shorter than enter transitions (MOTION-002).",
+    "instant": {
+      "$type": "duration",
+      "$value": "0ms",
+      "$description": "Immediate cut for direct manipulation, host IM card updates, reduced-motion spatial cuts, and non-TTY CLI output."
+    },
+    "micro": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$description": "Micro-feedback within EVENT-003 100ms budget: button press/lock, focus ring, status dot swap, inline validation error clear."
+    },
+    "short": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "Small state transitions and exits: S2 overlay/modal dismiss, inline error reveal, status badge update, tab indicator, reduced-motion cross-fade."
+    },
+    "medium": {
+      "$type": "duration",
+      "$value": "240ms",
+      "$description": "Standard container and state transitions: M10 ConfirmDialog/sheet enter, Undo bar enter, progressive form disclosure, superseded card recede, CAD layer opacity toggle."
+    },
+    "long": {
+      "$type": "duration",
+      "$value": "320ms",
+      "$description": "Large viewport and media transitions: mobile receipt lightbox open, spatial render version cross-fade, TV co-viewing slide cross-fade, smooth scroll-to-error, 3D camera reset."
+    },
+    "ceiling": {
+      "$type": "duration",
+      "$value": "400ms",
+      "$description": "Absolute upper cap for any single UI transition (excluding cyclic loaders)."
+    }
+  },
+  "easing": {
+    "$description": "Productive motion bezier curves aligned with Material Design 3 Standard Motion and IBM Carbon Productive Motion. Zero bounce/overshoot.",
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0, 0, 1],
+      "$description": "Default curve for on-screen state changes, layout reveals, layer toggles, and camera resets."
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 0.2, 1],
+      "$description": "Decelerate curve for entering elements (S2 dialogs, sheets, Undo bar, inline errors): crisp launch, calm arrival."
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": [0.3, 0, 1, 1],
+      "$description": "Accelerate curve for exiting elements (closing overlays, dismissing alerts, clearing errors): clean departure without lingering."
+    },
+    "linear": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 1, 1],
+      "$description": "Strictly reserved for continuous progress bars, cyclic spinners (1-10s), and skeleton shimmer sweeps."
+    }
+  },
+  "timing": {
+    "$description": "Single source of truth for behavioral response budgets inherited from EVENT-003, EVENT-006, LAYOUT-007, and INPUT-008/010.",
+    "localFeedbackMax": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$description": "Maximum delay for local tactile/visual control acknowledgement (EVENT-003)."
+    },
+    "skeletonDelay": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$description": "Grace delay before showing A08 SkeletonBlock to prevent flicker on fast (<300ms) loads (LAYOUT-007, spacing.json loading.skeletonDelayMs)."
+    },
+    "asyncValidationDebounce": {
+      "$type": "duration",
+      "$value": "400ms",
+      "$description": "Minimum debounce for remote field validation (INPUT-008)."
+    },
+    "systemReceiptMax": {
+      "$type": "duration",
+      "$value": "1000ms",
+      "$description": "Target ceiling for first system receipt (MENTAL-005, EVENT-003)."
+    },
+    "autoDraftDebounce": {
+      "$type": "duration",
+      "$value": "2000ms",
+      "$description": "Maximum debounce interval for form auto-draft persistence (INPUT-010)."
+    },
+    "inlineProgressMax": {
+      "$type": "duration",
+      "$value": "10000ms",
+      "$description": "Upper limit for skeleton or in-place spinner before releasing user to async background task (EVENT-003, EVENT-004, spacing.json loading.skeletonMaxMs)."
+    },
+    "undoWindowMin": {
+      "$type": "duration",
+      "$value": "10000ms",
+      "$description": "Minimum display duration for modeless Undo bar on reversible actions; pauses on hover/focus (PRIN-003, EVENT-006)."
+    }
+  },
+  "loop": {
+    "$description": "Cyclic loading indicators strictly bounded to the 200ms-10s window and WCAG 2.2 SC 2.3.1 (<3Hz flash threshold).",
+    "spinnerCycle": {
+      "$type": "duration",
+      "$value": "900ms",
+      "$description": "Single full rotation of inline A01 button spinner (linear easing)."
+    },
+    "skeletonShimmerCycle": {
+      "$type": "duration",
+      "$value": "1600ms",
+      "$description": "Subtle low-contrast shimmer sweep across A08 SkeletonBlock (linear easing); turns static under prefers-reduced-motion."
+    },
+    "cliProgressTick": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$description": "TTY in-place progress redraw throttle (80-120ms) to avoid scrollback/CPU churn (LAYOUT-009)."
+    }
+  },
+  "distance": {
+    "$description": "Subtle spatial displacement caps for enter/exit choreography to avoid vestibular triggers.",
+    "microSlide": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Maximum vertical travel for inline banners, Undo bar, and M05 SupersededBanner."
+    },
+    "overlaySlide": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Maximum vertical travel for S2 dialogs and bottom sheets."
+    },
+    "overlayScaleFrom": {
+      "$type": "number",
+      "$value": 0.96,
+      "$description": "Starting scale factor for centered S2 modal enter (0.96 -> 1.00)."
+    }
+  },
+  "mode": {
+    "reducedMotion": {
+      "$description": "System prefers-reduced-motion: reduce override (WCAG 2.2 SC 2.3.3). Eliminates all spatial displacement, scale, parallax, and rotation; replaces with brief opacity cross-fade or instant cut.",
+      "maxFadeDuration": { "$type": "duration", "$value": "150ms" },
+      "spatialDuration": { "$type": "duration", "$value": "0ms" },
+      "allowParallax": { "$type": "boolean", "$value": false },
+      "allowScale": { "$type": "boolean", "$value": false },
+      "skeletonAnimation": { "$type": "string", "$value": "none" },
+      "scrollBehavior": { "$type": "string", "$value": "auto" }
+    },
+    "onsite": {
+      "$description": "Installer on-site high-contrast mode (MENTAL-013). Zero decorative transitions for glare legibility, gloved speed, and battery conservation. Key aligns with color/typography/spacing.json mode.onsite.",
+      "stateDuration": { "$type": "duration", "$value": "100ms" },
+      "spatialDuration": { "$type": "duration", "$value": "0ms" },
+      "skeletonAnimation": { "$type": "string", "$value": "none" }
+    },
+    "tv": {
+      "$description": "10-foot / 3m living-room co-viewing mode (SCOPE-013, VIS-009). Calm cross-fade between renders; bans full-screen horizontal slide/parallax. Key aligns with color/typography/spacing.json mode.tv.",
+      "renderCrossfade": { "$type": "duration", "$value": "320ms" },
+      "allowSlideParallax": { "$type": "boolean", "$value": false }
+    },
+    "watch": {
+      "$description": "Glanceable wrist mode (SCOPE-004). Ultra-brief confirmation feedback; bans infinite spinners (EVENT-003). Key aligns with typography/spacing.json mode.watch.",
+      "feedbackDuration": { "$type": "duration", "$value": "150ms" },
+      "allowInfiniteSpinner": { "$type": "boolean", "$value": false }
+    },
+    "hostIm": {
+      "$description": "Native IM cards (Feishu JSON 2.0, WeCom template cards, WhatsApp Cloud API). Zero custom motion; rely 100% on host card updates and static self-explanatory state.",
+      "customMotion": { "$type": "duration", "$value": "0ms" }
+    },
+    "cli": {
+      "$description": "Developer CLI/TUI (LAYOUT-009). In-place throttled progress in TTY only; strictly 0ms zero animation when non-TTY, piped, CI, or NO_COLOR.",
+      "ttyTick": { "$type": "duration", "$value": "100ms" },
+      "nonTtyDuration": { "$type": "duration", "$value": "0ms" }
+    }
+  },
+  "performance": {
+    "$description": "Compositor-only animation guardrail for 60fps and CLS <= 0.1 (MOTION-009).",
+    "allowedProperties": {
+      "$type": "string",
+      "$value": "transform, opacity",
+      "$description": "Only GPU-composited properties may animate continuously; never animate width, height, top, left, or margin."
+    },
+    "frameBudgetMs": {
+      "$type": "number",
+      "$value": 16.7,
+      "$description": "Target 60fps frame budget."
+    },
+    "maxFlashesPerSecond": {
+      "$type": "number",
+      "$value": 3,
+      "$description": "WCAG 2.2 SC 2.3.1 hard ceiling to prevent photosensitive seizures."
+    }
+  }
+}

@@ -33,7 +33,7 @@
 - [x] R14 · **对话式设计师（Cathy Pearl 视角）** — 语音与自然语言交互、话轮、澄清、打断 → `12-conversational-voice.md`
 - [x] R15 · **Luke Wroblewski** — 多模态输入：拍照/图片、文件上传（结构化/半结构化）、表单与解析结果确认；表单 UX：即时校验、合理默认值、错误贴在字段旁（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `13-multimodal-input.md`
 - [x] R16 · **AI 交互设计师** — Personal Agent ↔ Workbench 联动：委托、上下文接力、置信度呈现、人在回路确认、可解释性；透明可控：将要做什么、访问哪些资源、日志、限权、取消；上下文感知（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `14-agent-collaboration.md`
-- [ ] R17 · **动效设计师** — 动效原则、时长曲线、加载与过渡 → `15-motion.md` + `tokens/motion.json`
+- [x] R17 · **动效设计师** — 动效原则、时长曲线、加载与过渡 → `15-motion.md` + `tokens/motion.json`
 
 ## Phase 4.5 — 空间设计与渲染（人类反馈 2026-12-10 新增）
 
