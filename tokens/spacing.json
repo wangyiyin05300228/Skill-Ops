@@ -1,0 +1,117 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Workbench UX spacing, grid, breakpoint, container, touch-target, physical-mode, skeleton-loading, and TUI layout tokens (R10 Layout Systems Engineer). Mode keys (mode.onsite, mode.tv, mode.watch) align strictly with tokens/color.json and tokens/typography.json.",
+  "space": {
+    "$description": "4px atomic base unit; primary layout rhythm uses 8px multiples (VIS-003).",
+    "0": { "$type": "dimension", "$value": "0px" },
+    "1": { "$type": "dimension", "$value": "4px", "$description": "Tight inline gap (status dot to text, badge padding)" },
+    "2": { "$type": "dimension", "$value": "8px", "$description": "Default inline gap, compact vertical stack, minimum touch-target spacing" },
+    "3": { "$type": "dimension", "$value": "12px", "$description": "Compact card padding, field row spacing, compact grid gutter" },
+    "4": { "$type": "dimension", "$value": "16px", "$description": "Standard card padding, mobile page gutter, group separation" },
+    "5": { "$type": "dimension", "$value": "20px", "$description": "Expanded grid gutter, on-site page padding" },
+    "6": { "$type": "dimension", "$value": "24px", "$description": "Major section gap (whitespace replacing dividers, VIS-003), tablet page gutter" },
+    "8": { "$type": "dimension", "$value": "32px", "$description": "Large page gutter, wide-screen section break" },
+    "12": { "$type": "dimension", "$value": "48px", "$description": "Top bar height, meeting-room screen safe margin" },
+    "14": { "$type": "dimension", "$value": "56px", "$description": "On-site gloved touch target minimum (MENTAL-013)" }
+  },
+  "semantic": {
+    "inlineTight": { "$type": "dimension", "$value": "4px", "$description": "Gap between 6px status dot and label text" },
+    "inlineDefault": { "$type": "dimension", "$value": "8px", "$description": "Gap between button icon and label, or adjacent buttons" },
+    "stackTight": { "$type": "dimension", "$value": "8px", "$description": "Vertical gap between tightly related facts inside one group" },
+    "stackDefault": { "$type": "dimension", "$value": "12px", "$description": "Vertical gap between distinct rows inside a card or form" },
+    "sectionGap": { "$type": "dimension", "$value": "16px", "$description": "Gap between content blocks inside IM cards" },
+    "sectionGapPage": { "$type": "dimension", "$value": "24px", "$description": "Gap between major sections on owned pages (IA-012)" },
+    "cardPadding": { "$type": "dimension", "$value": "16px", "$description": "Default S1 card internal padding (pairs with concentric radius lg 12px -> md 8px)" },
+    "cardPaddingCompact": { "$type": "dimension", "$value": "12px", "$description": "Compact IM card padding on narrow viewports (280px–320px)" }
+  },
+  "breakpoint": {
+    "$description": "Viewport width classes aligned with Material Design 3 Window Size Classes.",
+    "compactMax": { "$type": "dimension", "$value": "599px", "$description": "Phone portrait, narrow IM drawer (< 600px)" },
+    "mediumMin": { "$type": "dimension", "$value": "600px", "$description": "Tablet portrait, unfolded foldable (600px–839px)" },
+    "expandedMin": { "$type": "dimension", "$value": "840px", "$description": "Tablet landscape, small desktop (840px–1199px)" },
+    "largeMin": { "$type": "dimension", "$value": "1200px", "$description": "Standard desktop & wide display (>= 1200px)" },
+    "xlargeMin": { "$type": "dimension", "$value": "1600px", "$description": "Ultrawide desktop (reading content stays capped; CAD canvas expands)" }
+  },
+  "grid": {
+    "compact": {
+      "columns": { "$type": "number", "$value": 4 },
+      "margin": { "$type": "dimension", "$value": "16px" },
+      "gutter": { "$type": "dimension", "$value": "12px" }
+    },
+    "medium": {
+      "columns": { "$type": "number", "$value": 8 },
+      "margin": { "$type": "dimension", "$value": "24px" },
+      "gutter": { "$type": "dimension", "$value": "16px" }
+    },
+    "expanded": {
+      "columns": { "$type": "number", "$value": 12 },
+      "margin": { "$type": "dimension", "$value": "24px" },
+      "gutter": { "$type": "dimension", "$value": "20px" }
+    },
+    "large": {
+      "columns": { "$type": "number", "$value": 12 },
+      "margin": { "$type": "dimension", "$value": "32px" },
+      "gutter": { "$type": "dimension", "$value": "24px" }
+    }
+  },
+  "container": {
+    "imCardMinWidth": { "$type": "dimension", "$value": "280px", "$description": "Narrowest host IM card floor (WhatsApp/WeChat mobile); zero horizontal overflow" },
+    "imCardMaxWidth": { "$type": "dimension", "$value": "420px", "$description": "Typical host IM card ceiling (Feishu desktop)" },
+    "readingMaxWidth": { "$type": "dimension", "$value": "720px", "$description": "Single-column task detail page maximum readable width" },
+    "splitMaxWidth": { "$type": "dimension", "$value": "1120px", "$description": "Primary + 1 supporting panel (e.g. claim facts + receipt preview) maximum width" },
+    "sidePanelWidth": { "$type": "dimension", "$value": "340px", "$description": "Collapsible inspector / wall-point list width in CAD/3D & split layouts (320px–360px)" },
+    "topBarHeight": { "$type": "dimension", "$value": "48px", "$description": "Fixed top navigation bar height housing 回到对话 and back trigger (48px–52px)" }
+  },
+  "touchTarget": {
+    "$description": "Interactive hit-area floors aligned with WCAG 2.2 SC 2.5.8 (AA 24px), Apple HIG (44pt), Material (48dp), and automotive/on-site ergonomics.",
+    "desktopMin": { "$type": "dimension", "$value": "24px", "$description": "WCAG 2.2 AA absolute floor for pointer targets" },
+    "desktopButtonHeight": { "$type": "dimension", "$value": "36px", "$description": "Recommended desktop button height" },
+    "mobileMin": { "$type": "dimension", "$value": "44px", "$description": "Minimum touch target on phone and tablet (44x44px; preferred 48px for primary CTA)" },
+    "mobileGap": { "$type": "dimension", "$value": "8px", "$description": "Minimum spacing between adjacent interactive targets" },
+    "carMin": { "$type": "dimension", "$value": "76px", "$description": "Automotive display touch target floor for read-only/defer controls (SCOPE-006)" }
+  },
+  "mode": {
+    "onsite": {
+      "$description": "Installer on-site layout metrics for one-handed gloved use in harsh conditions (MENTAL-013). Key aligns with color.json & typography.json mode.onsite.",
+      "touchTargetMin": { "$type": "dimension", "$value": "56px" },
+      "actionGap": { "$type": "dimension", "$value": "16px" },
+      "pagePadding": { "$type": "dimension", "$value": "20px" },
+      "sectionGap": { "$type": "dimension", "$value": "24px" }
+    },
+    "tv": {
+      "$description": "10-foot / 3m living-room co-viewing frame (SCOPE-013, VIS-009). 5% overscan safe area on 1080p logical canvas. Key aligns with color.json & typography.json mode.tv.",
+      "logicalWidth": { "$type": "dimension", "$value": "1920px" },
+      "logicalHeight": { "$type": "dimension", "$value": "1080px" },
+      "safeAreaVertical": { "$type": "dimension", "$value": "60px" },
+      "safeAreaHorizontal": { "$type": "dimension", "$value": "90px" },
+      "cornerLabelInset": { "$type": "dimension", "$value": "32px" }
+    },
+    "watch": {
+      "$description": "Glanceable wrist frame (SCOPE-004). Single-column stack, zero horizontal scroll, max 2 actions. Key aligns with typography.json mode.watch.",
+      "edgePadding": { "$type": "dimension", "$value": "10px" },
+      "stackGap": { "$type": "dimension", "$value": "8px" },
+      "buttonHeight": { "$type": "dimension", "$value": "42px" },
+      "maxActions": { "$type": "number", "$value": 2 }
+    },
+    "meetingRoom": {
+      "$description": "Shared 16:9 conference display for de-identified spatial review (SCOPE-005, SCOPE-013).",
+      "safeMargin": { "$type": "dimension", "$value": "48px" },
+      "canvasMinSharePercent": { "$type": "number", "$value": 80 }
+    }
+  },
+  "loading": {
+    "$description": "Skeleton screen timing window and CLS stability guardrails (NN/g & Core Web Vitals).",
+    "skeletonDelayMs": { "$type": "number", "$value": 200, "$description": "Delay before showing skeleton to avoid flash on fast (<300ms) loads" },
+    "skeletonMaxMs": { "$type": "number", "$value": 10000, "$description": "Above 10s, stop skeleton and switch to explicit progress + async notification release (MENTAL-005)" },
+    "clsTargetMax": { "$type": "number", "$value": 0.1, "$description": "Maximum Cumulative Layout Shift; reserve media aspect-ratio before load" }
+  },
+  "tui": {
+    "$description": "Terminal UI layout geometry for interactive prompts (<=3 options) and single-task follow (SCOPE-019, VIS-001, TYPO-005).",
+    "standardMinCols": { "$type": "number", "$value": 80, "$description": "Below 80 columns, auto-stack tables vertically to key-value rows" },
+    "maxReadableCols": { "$type": "number", "$value": 120, "$description": "Upper line width cap for readable prose/tables on ultrawide terminals" },
+    "indentSpaces": { "$type": "number", "$value": 2, "$description": "Structural indentation step (no ornate ASCII border boxes)" },
+    "maxPromptOptions": { "$type": "number", "$value": 3, "$description": "Interactive selection limit matching VISION-002" },
+    "focusMarker": { "$type": "string", "$value": "❯ ", "$description": "Non-color focus indicator prefix legible under NO_COLOR" },
+    "footerHintLines": { "$type": "number", "$value": 1, "$description": "Single fixed keybinding hint line at viewport bottom" }
+  }
+}
