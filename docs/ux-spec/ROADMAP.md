@@ -29,7 +29,7 @@
 
 ## Phase 4 — 交互与事件
 
-- [ ] R13 · **交互设计师（Alan Cooper 视角）** — 事件响应模型：状态机、即时反馈、长任务、异步通知、撤销；感知反馈、可中断（Ctrl+C 干净退出）、回滚、dry-run / 预览、后台异步（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `11-events-states.md`
+- [x] R13 · **交互设计师（Alan Cooper 视角）** — 事件响应模型：状态机、即时反馈、长任务、异步通知、撤销；感知反馈、可中断（Ctrl+C 干净退出）、回滚、dry-run / 预览、后台异步（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `11-events-states.md`
 - [ ] R14 · **对话式设计师（Cathy Pearl 视角）** — 语音与自然语言交互、话轮、澄清、打断 → `12-conversational-voice.md`
 - [ ] R15 · **Luke Wroblewski** — 多模态输入：拍照/图片、文件上传（结构化/半结构化）、表单与解析结果确认；表单 UX：即时校验、合理默认值、错误贴在字段旁（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `13-multimodal-input.md`
 - [ ] R16 · **AI 交互设计师** — Personal Agent ↔ Workbench 联动：委托、上下文接力、置信度呈现、人在回路确认、可解释性；透明可控：将要做什么、访问哪些资源、日志、限权、取消；上下文感知（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `14-agent-collaboration.md`
