@@ -1,0 +1,215 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Workbench UX 3D wiring, conduit, X-ray cutaway, lighting and rendering visualization tokens (R17b). Extends the isolated wiring.* domain palette in tokens/color.json (R07) for 3D real-time and cloud architectural visualization.",
+  "$sourceOfTruth": {
+    "basePalette": "tokens/color.json#wiring",
+    "policy": "Base 2D/CAD conductor and strong/weak system hex colors are owned by tokens/color.json (wiring.gb_50303, wiring.iec_60445, wiring.system). This file mirrors those exact values for 3D shader/material binding and extends them with PBR metallic-roughness, emissive, X-ray cutaway opacity, circuit-trace highlighting, lighting presets, and render quality profiles. Never diverge base hex values from tokens/color.json, and NEVER use any token in this file for general UI chrome, buttons, or status badges (COLOR-007)."
+  },
+  "conductor3d": {
+    "$description": "3D PBR & emissive extensions for conductors. Base hex values stay strictly synced with tokens/color.json wiring.gb_50303 and wiring.iec_60445. Never mix standards in the same scene.",
+    "pbrDefaults": {
+      "metallic": { "$type": "number", "$value": 0.05, "$description": "PVC insulation matte-satin dielectric" },
+      "roughness": { "$type": "number", "$value": 0.45, "$description": "Avoids harsh specular clipping under interior lights" },
+      "emissiveIntensity": { "$type": "number", "$value": 0.12, "$description": "Subtle self-illumination so insulated wires stay legible inside dark chases" },
+      "xrayEmissiveIntensity": { "$type": "number", "$value": 0.35, "$description": "Boosted emissive factor in X-ray/skeleton wall modes for >= 3:1 legibility" },
+      "wireRadiusMm": { "$type": "number", "$value": 4 }
+    },
+    "gb_50303": {
+      "$description": "China GB 50303-2015 & GB/T 6995.2 (default domestic profile). Synced with tokens/color.json#wiring.gb_50303.",
+      "L1": {
+        "code": { "$type": "string", "$value": "L1" },
+        "baseColorLight": { "$type": "color", "$value": "#9A6D00" },
+        "baseColorDark": { "$type": "color", "$value": "#F5C542" },
+        "emissive": { "$type": "color", "$value": "#E5B22A" }
+      },
+      "L2": {
+        "code": { "$type": "string", "$value": "L2" },
+        "baseColorLight": { "$type": "color", "$value": "#15803D" },
+        "baseColorDark": { "$type": "color", "$value": "#34C76F" },
+        "emissive": { "$type": "color", "$value": "#28A75B" }
+      },
+      "L3": {
+        "code": { "$type": "string", "$value": "L3" },
+        "baseColorLight": { "$type": "color", "$value": "#D93025" },
+        "baseColorDark": { "$type": "color", "$value": "#FF5A52" },
+        "emissive": { "$type": "color", "$value": "#E6463D" }
+      },
+      "N": {
+        "code": { "$type": "string", "$value": "N" },
+        "baseColorLight": { "$type": "color", "$value": "#1E7EC2" },
+        "baseColorDark": { "$type": "color", "$value": "#5AB2F5" },
+        "emissive": { "$type": "color", "$value": "#3B9AE1" }
+      },
+      "PE": {
+        "code": { "$type": "string", "$value": "PE" },
+        "pattern": { "$type": "string", "$value": "helical-striped-green-yellow", "$description": "Mandatory 3D helical green/yellow stripe; never solid green or solid yellow" },
+        "primary": { "$type": "color", "$value": "#22A047" },
+        "stripe": { "$type": "color", "$value": "#F2C900" },
+        "stripePitchMm": { "$type": "number", "$value": 40 }
+      }
+    },
+    "iec_60445": {
+      "$description": "International IEC 60445:2021 (overseas profile). Synced with tokens/color.json#wiring.iec_60445.",
+      "L1": {
+        "code": { "$type": "string", "$value": "L1" },
+        "baseColorLight": { "$type": "color", "$value": "#8B5A2B" },
+        "baseColorDark": { "$type": "color", "$value": "#C88A52" },
+        "emissive": { "$type": "color", "$value": "#A9713E" }
+      },
+      "L2": {
+        "code": { "$type": "string", "$value": "L2" },
+        "baseColorLight": { "$type": "color", "$value": "#1F2329" },
+        "baseColorDark": { "$type": "color", "$value": "#CBD2DC" },
+        "emissive": { "$type": "color", "$value": "#4B5563" }
+      },
+      "L3": {
+        "code": { "$type": "string", "$value": "L3" },
+        "baseColorLight": { "$type": "color", "$value": "#6B7280" },
+        "baseColorDark": { "$type": "color", "$value": "#9CA3AF" },
+        "emissive": { "$type": "color", "$value": "#7D8594" }
+      },
+      "N": {
+        "code": { "$type": "string", "$value": "N" },
+        "baseColorLight": { "$type": "color", "$value": "#1E7EC2" },
+        "baseColorDark": { "$type": "color", "$value": "#5AB2F5" },
+        "emissive": { "$type": "color", "$value": "#3B9AE1" }
+      },
+      "PE": {
+        "code": { "$type": "string", "$value": "PE" },
+        "pattern": { "$type": "string", "$value": "helical-striped-green-yellow" },
+        "primary": { "$type": "color", "$value": "#22A047" },
+        "stripe": { "$type": "color", "$value": "#F2C900" },
+        "stripePitchMm": { "$type": "number", "$value": 40 }
+      }
+    }
+  },
+  "conduit3d": {
+    "$description": "3D conduit materials for strong vs weak power differentiation in X-ray and engineering views. Synced with tokens/color.json#wiring.system.",
+    "strongPower": {
+      "label": { "$type": "string", "$value": "强电穿线管 (220V/380V)" },
+      "lineStyle": { "$type": "string", "$value": "solid" },
+      "baseColorLight": { "$type": "color", "$value": "#C93B2B" },
+      "baseColorDark": { "$type": "color", "$value": "#F06455" },
+      "metallic": { "$type": "number", "$value": 0.08 },
+      "roughness": { "$type": "number", "$value": 0.40 },
+      "outerDiameterMm": { "$type": "number", "$value": 20 }
+    },
+    "weakPower": {
+      "label": { "$type": "string", "$value": "弱电穿线管 (网络/控制/安防)" },
+      "lineStyle": { "$type": "string", "$value": "dashed" },
+      "baseColorLight": { "$type": "color", "$value": "#0E7C9E" },
+      "baseColorDark": { "$type": "color", "$value": "#38B6D9" },
+      "dashPitchMm": { "$type": "number", "$value": 60, "$description": "3D alternating band/dash pattern paired with cyan hue for color-blind & grayscale legibility" },
+      "metallic": { "$type": "number", "$value": 0.08 },
+      "roughness": { "$type": "number", "$value": 0.42 },
+      "outerDiameterMm": { "$type": "number", "$value": 16 }
+    },
+    "shieldedCrossing": {
+      "$description": "Visual cue where strong and weak conduits cross (tin-foil shielding sleeve cue in engineering view).",
+      "baseColor": { "$type": "color", "$value": "#94A3B8" },
+      "metallic": { "$type": "number", "$value": 0.75 },
+      "roughness": { "$type": "number", "$value": 0.28 }
+    }
+  },
+  "xray": {
+    "$description": "Wall visibility & cutaway presets for switching between finished appearance and concealed wiring inspection. Transition duration bound to tokens/motion.json#duration.medium (240ms).",
+    "off": {
+      "label": { "$type": "string", "$value": "实墙外观（默认业主视图）" },
+      "wallOpacity": { "$type": "number", "$value": 1.0 },
+      "wallDesaturation": { "$type": "number", "$value": 0.0 },
+      "showArchitecturalEdges": { "$type": "boolean", "$value": false },
+      "wiringVisible": { "$type": "boolean", "$value": false }
+    },
+    "ghost": {
+      "label": { "$type": "string", "$value": "透视墙体（X-Ray 半透薄雾）" },
+      "wallOpacity": { "$type": "number", "$value": 0.22, "$description": "Preserves room spatial boundaries while keeping concealed conduits clearly legible" },
+      "wallDesaturation": { "$type": "number", "$value": 0.65, "$description": "Desaturates paint/wallpaper behind wires so wiring hues stay unmistakable" },
+      "showArchitecturalEdges": { "$type": "boolean", "$value": true },
+      "edgeColorLight": { "$type": "color", "$value": "#626E7E" },
+      "edgeColorDark": { "$type": "color", "$value": "#8B96A8" },
+      "frontConduitOpacity": { "$type": "number", "$value": 1.0 },
+      "occludedConduitOpacity": { "$type": "number", "$value": 0.45, "$description": "Depth cue for conduits behind a second wall" },
+      "wiringVisible": { "$type": "boolean", "$value": true }
+    },
+    "skeleton": {
+      "label": { "$type": "string", "$value": "工程骨架（设计师/施工方核对）" },
+      "wallOpacity": { "$type": "number", "$value": 0.08 },
+      "wallDesaturation": { "$type": "number", "$value": 1.0 },
+      "showArchitecturalEdges": { "$type": "boolean", "$value": true },
+      "edgeColorLight": { "$type": "color", "$value": "#4B5563" },
+      "edgeColorDark": { "$type": "color", "$value": "#B0B8C5" },
+      "frontConduitOpacity": { "$type": "number", "$value": 1.0 },
+      "occludedConduitOpacity": { "$type": "number", "$value": 0.65 },
+      "wiringVisible": { "$type": "boolean", "$value": true }
+    }
+  },
+  "interaction": {
+    "$description": "3D spatial highlight, circuit-trace isolation, and compliance warning tokens inside the render viewport.",
+    "hoverOutline": { "$type": "color", "$value": "#7AA7E8", "$description": "Matches brand.dark.primary for crisp silhouette selection" },
+    "selectedOutline": { "$type": "color", "$value": "#2B4C7E" },
+    "circuitTraceEmissiveBoost": { "$type": "number", "$value": 0.55, "$description": "Emissive boost for the active appliance's circuit back to the distribution box" },
+    "unrelatedWiringOpacity": { "$type": "number", "$value": 0.18, "$description": "Dims unrelated circuits during single-circuit trace" },
+    "complianceWarning": { "$type": "color", "$value": "#C97500", "$description": "Synced with tone.caution.warning.light.dot" },
+    "complianceDanger": { "$type": "color", "$value": "#CF2E38", "$description": "Synced with tone.caution.danger.light.dot" },
+    "applianceNewBadgeGlow": { "$type": "color", "$value": "#1E8259", "$description": "Subtle outline cue when comparing newly added appliances in Before/After view" }
+  },
+  "lighting": {
+    "$description": "Color management and architectural lighting presets ensuring color-accurate finishes across phone, PC and TV.",
+    "colorManagement": {
+      "workingSpace": { "$type": "string", "$value": "ACEScg-linear" },
+      "toneMapping": { "$type": "string", "$value": "ACESFilmic" },
+      "webOutputColorSpace": { "$type": "string", "$value": "sRGB" },
+      "tvOutputCurve": { "$type": "string", "$value": "Rec.1886" }
+    },
+    "presets": {
+      "daylight": {
+        "label": { "$type": "string", "$value": "日间自然光" },
+        "colorTempK": { "$type": "number", "$value": 5500 },
+        "exposureEV": { "$type": "number", "$value": 0.0 },
+        "defaultFor": { "$type": "string", "$value": "homeowner-default" }
+      },
+      "warmEvening": {
+        "label": { "$type": "string", "$value": "晚间暖光" },
+        "colorTempK": { "$type": "number", "$value": 3000 },
+        "exposureEV": { "$type": "number", "$value": -0.25 },
+        "defaultFor": { "$type": "string", "$value": "homeowner-ambient-toggle" }
+      },
+      "neutralInspect": {
+        "label": { "$type": "string", "$value": "工程均光" },
+        "colorTempK": { "$type": "number", "$value": 4500 },
+        "exposureEV": { "$type": "number", "$value": 0.1 },
+        "defaultFor": { "$type": "string", "$value": "designer-and-onsite" }
+      }
+    }
+  },
+  "renderProfiles": {
+    "$description": "Quality tiers and delivery budgets aligned with SCOPE-014, EVENT-003/004, and CHANNEL-002/004.",
+    "L1_schematic": {
+      "label": { "$type": "string", "$value": "实时示意" },
+      "engine": { "$type": "string", "$value": "client-webgl-gltf-pbr" },
+      "targetFps": { "$type": "number", "$value": 60 },
+      "minInteractiveFps": { "$type": "number", "$value": 30 },
+      "max4gInteractiveMs": { "$type": "number", "$value": 5000 }
+    },
+    "L2_preview": {
+      "label": { "$type": "string", "$value": "快速预览" },
+      "engine": { "$type": "string", "$value": "server-fast-gi" },
+      "targetResolution": { "$type": "string", "$value": "1280x720" },
+      "targetLatencyMs": { "$type": "number", "$value": 8000 }
+    },
+    "L3_photoreal": {
+      "label": { "$type": "string", "$value": "写实出图" },
+      "engine": { "$type": "string", "$value": "server-path-tracing" },
+      "targetResolutionWeb": { "$type": "string", "$value": "1920x1080" },
+      "targetResolutionTv": { "$type": "string", "$value": "3840x2160" },
+      "asyncReleaseThresholdMs": { "$type": "number", "$value": 10000 }
+    },
+    "imCardStill": {
+      "aspectRatioDefault": { "$type": "string", "$value": "16:9" },
+      "aspectRatioAlternate": { "$type": "string", "$value": "4:3" },
+      "maxWidthPx": { "$type": "number", "$value": 1280 },
+      "maxPayloadKb": { "$type": "number", "$value": 350, "$description": "Ensures <= 2s visibility on 4G across Feishu, WeChat/WeCom and WhatsApp" },
+      "formatPreference": { "$type": "string", "$value": "webp-with-jpeg-fallback" }
+    }
+  }
+}
