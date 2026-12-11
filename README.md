@@ -14,6 +14,7 @@ Skill-Ops 是一个 **Skill 的研发与运维仓库**。这里的每一条规�
 | --- | --- |
 | 承载渠道 | 飞书（消息卡片、工作台、小程序、多维表格）、WhatsApp（Business API、交互消息、Flows）、微信（企业微信、公众号、小程序、服务通知） |
 | 智能终端 | 消费者终端（手机、手表、耳机、车机）、工作终端（PC、平板、会议室屏）、家庭终端（智能音箱、电视、带屏设备） |
+| 开发者交互面 | 终端 CLI / TUI：开发者与运维用命令行驱动 Personal Agent 与 Workbench（遵循 CLIG：stdout/stderr、退出码、管道、`--json`、静默模式） |
 | 输入模态 | 语音、图片、自然语言文字、结构化/半结构化文件（Excel、CSV、PDF、Word、JSON 等）上传、CAD 图纸（DWG / DXF） |
 | 联动对象 | Personal Agent ↔ Workbench：任务委托、上下文接力、确认与授权、结果回传 |
 | 英雄旅程 | ① 报销「拍票即报，一键审批」 ② 空间设计与渲染：CAD 关联后的图形交互，房屋布线与电器安装后的外观渲染 |
@@ -71,6 +72,7 @@ Skill-Ops/
 - **开发者**：开始任何 Workbench 开发前先阅读 `skills/workbench-ux/SKILL.md`，它是规范的精简可执行版本。
 - **AI Agent**：将 `skills/workbench-ux/` 作为 Skill 安装/加载，生成 UI、消息卡片、语音交互时按其中规则执行与自检。
 - **设计评审**：引用规范章节编号与规则 ID（例如 `COLOR-003`），保证讨论可追溯。
+- **UX 评审基准**：[`docs/ux-spec/inputs/2026-12-10-ux-review-framework.md`](docs/ux-spec/inputs/2026-12-10-ux-review-framework.md)（可用性七维度 + Web + 终端 + 现代维度），由各轮逐步吸收，R18 产出完整评审表。
 
 ## 5. 规则书写约定
 
