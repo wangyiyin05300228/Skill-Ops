@@ -1,15 +1,15 @@
 ---
 name: workbench-ux
-description: Enterprise Workbench UX spec for Feishu/Lark, WhatsApp and WeChat workbenches linked with a Personal Agent across consumer, work and home devices (voice, image, text, structured/semi-structured file and CAD input). Use when designing or building any workbench UI, message card, voice flow or agent hand-off, when deciding which channels, devices and input modalities a workbench should support, or when building spatial design flows (CAD-linked graphic interaction, wiring/appliance installation rendering).
-version: 0.3.1
+description: Enterprise Workbench UX spec for Feishu/Lark, WhatsApp and WeChat workbenches linked with a Personal Agent across consumer, work and home devices plus a developer terminal (CLI/TUI) surface (voice, image, text, structured/semi-structured file and CAD input). Use when designing or building any workbench UI, message card, voice flow or agent hand-off, when deciding which channels, devices and input modalities a workbench should support, when building spatial design flows (CAD-linked graphic interaction, wiring/appliance installation rendering), or when building workbench CLI/TUI commands for developers and ops.
+version: 0.3.2
 ---
 
 # Workbench UX Skill
 
-> Status: draft (v0.3.1, after R03 + H01 human-feedback round). Compiled from `docs/ux-spec/`. Rules become authoritative at version ≥ 1.0.0; until then treat them as strong defaults.
+> Status: draft (v0.3.2, after R03 + H01/H02 human-feedback rounds). Compiled from `docs/ux-spec/`. Rules become authoritative at version ≥ 1.0.0; until then treat them as strong defaults.
 
 ## How to use
-1. Before building any workbench surface, identify: **channel** (Feishu / WeCom / WhatsApp / WeChat), **device class** (see device roles), **input modality** (voice / image / text / file), and **target persona** (employee / manager / external client / in-transit or at-home).
+1. Before building any workbench surface, identify: **channel** (Feishu / WeCom / WhatsApp / WeChat), **device class** (see device roles), **input modality** (voice / image / text / file), and **target persona** (employee / manager / external client / in-transit or at-home / homeowner / designer / installer / developer / ops).
 2. Check the **scope matrix**: if the cell is not marked Launch or Later, it is **Never** (SCOPE-002). Don't build it.
 3. Check the **device role**: is this moment allowed on this device? If not, hand it off with a deep-linked push notification and clear object + location + action copy (SCOPE-004, MENTAL-004).
 4. Label the surface with exactly one of the **four moments**: Ask → Working → Decide → Done.
@@ -36,6 +36,14 @@ version: 0.3.1
 - **Never**: homeowner editing CAD on a phone, real-time ray tracing on device, VR, professional calculations (load, wire gauge, circuit IDs) shown to homeowners, prices on TV or meeting-room screens.
 - **Wiring colors** (reserved for R07/R17b, per GB 50303): N = light blue, PE = yellow-green, L1/L2/L3 = yellow/green/red. These must not collide with brand or semantic colors.
 
+## Developer terminal surface: CLI / TUI (H02)
+- **Role**: the Workbench's "back side" for developers, ops/SRE and IT admins: query, preview/dry-run, logs/trace, retry, batch, scripting, CI. Not a fifth channel for business users (SCOPE-016). Runs in a PC terminal, over SSH, or in CI; no phone-terminal design.
+- **Same thing everywhere (SCOPE-017)**: the first output line of Ask returns the task ID (e.g. `EXP-1210-0042`, format finalized in R05); card IDs can be copied and pasted into the CLI; human output uses the card's state names; `--json` uses stable English keys from one state dictionary (`received` 已收到 · `working` 进行中 · `awaiting_confirmation` 待你确认 · `awaiting_approval` 待审批 · `approved` 已批准 · `superseded` 已由新版替代 · `failed` 未办成); output links back to the same card/page (`--web`). Never expose DB primary keys.
+- **Batches**: W1/S1 = read-only + card preview/dry-run (+ CAD conversion pre-check) + low-risk idempotent retry · W2/S2 = consequential ops (void, resend Decide push, replay callbacks, batch, bulk re-render), TUI, read-only natural-language diagnosis, batch CSV/Excel import · W3 = employee self-service Ask (Decide still handed off to IM) · later = Agent executing suggested commands (R16/R17d).
+- **Never in the terminal**: business decisions (submit/approve/return/homeowner confirm), batch approval, graphic interaction or rendering images/3D (print a path/link instead), managers/homeowners/clients as users, multi-panel TUI dashboards, voice/video input.
+- **TUI does only two things**: interactive prompts/selection in a TTY (≤ 3 options per prompt) and following one task (progress + logs).
+- Output/exit-code/help/quiet-mode details come in R17d (`22-cli-tui.md`).
+
 ## Device roles (SCOPE-004)
 | Device | Role | Allowed moments |
 | --- | --- | --- |
@@ -48,6 +56,7 @@ version: 0.3.1
 | Meeting-room screen | Shared, team content only | Working · Done (team-level); spatial: de-identified design review |
 | Smart speaker | One sentence at home | Ask · status query (de-identified) · Done (de-identified) |
 | TV / home display | Shared, far away, read-only | Done summary (de-identified); spatial: family co-viewing of renders (read-only, no prices or personal info, no Decide) |
+| Terminal CLI / TUI | Deep work + automation for dev/ops (PC terminal, SSH, CI) | Ask (command/file/stdin) · Working (query/follow/logs) · Done (one-line result + exit code); Decide only for ops actions, protected by default; business Decide is handed off to IM |
 
 ## Personas, mental models & signifiers (R03)
 - **Employee (Ask)**: Mental model = *"I fronted the money; take this receipt, fill it, pay me back."* Fragile early trust: acknowledge input in ≤ 1 s, flag uncertain fields, and finish with payout timing.
@@ -56,6 +65,8 @@ version: 0.3.1
 - **Employee in Transit / at Home (W2–W3)**: Mental model = *"Hands-free helper, private details kept off shared audio/screens."* Give progressive single-question voice signifiers; de-identify shared outputs.
 - **Homeowner (spatial Decide, non-expert, external)**: *"Show me what my finished home looks like; I can't read drawings."* Default to the finished-look view; describe points in everyday language; allow tap-on-render + voice feedback; state what confirming triggers.
 - **Designer / electrical engineer (spatial editor)**: *"The drawing is the single source of truth; the Agent assists, I decide; every change is traceable."* Show the rationale for each auto-placement; carry the version across CAD, render, card and confirmation.
+- **Developer / platform engineer (builder, CLI)**: *"The terminal is my workbench: queryable, scriptable, CI-ready, predictable; success means success."* Help with examples; CLI verbs = IM action words; honest exit codes; human vs machine output separated.
+- **Ops / SRE / IT admin (guardian, CLI)**: *"Before I change production, show me exactly what, how many and where; afterwards, show who did what."* Dry-run first, confirm with object + count + environment; batch results report success N / failed M with failed IDs; never makes business decisions.
 - **Installer (on-site viewer)**: *"Tell me what to do on this wall; no searching, no typing."* Organize by room → wall; big targets, high contrast, voice queries; one-tap photo report when the site doesn't match the drawing.
 - **3-tier prefill signifiers (MENTAL-002)**:
   - *Fact* (direct OCR/e-invoice): normal text + brief source cue (`来自电子发票`).
@@ -75,7 +86,7 @@ version: 0.3.1
 | PRIN-003 | SHOULD | Low-risk reversible actions: execute immediately and offer undo for ≥ 10 s instead of a confirm dialog. |
 | PRIN-004 | MUST | Use native components first (Feishu cards, WhatsApp interactive messages/Flows, WeChat/WeCom native). Jump to H5/mini-program only if native cannot do it, and keep a path back to the chat. |
 | PRIN-005 | MUST | Same state names, action labels and task ID across all channels and devices; only layout and density may change. |
-| PRIN-006 | MUST | Never show model names, prompts, tokens, raw confidence %, or internal error codes. When unsure, say so and point to the exact field. |
+| PRIN-006 | MUST | Never show model names, prompts, tokens, raw confidence %, or internal error codes. When unsure, say so and point to the exact field. (Business surfaces; limited developer-surface exception: MENTAL-015.) |
 | PRIN-007 | SHOULD | Push only Decide moments and subscribed Done results; batch informational updates. Home devices: urgent, personal decisions only. |
 | SCOPE-001 | MUST | Each new workbench starts with one hero journey (one sentence + the four moments + launch targets). Don't start **development/launch** of a second scenario until the first hits its targets; spec design of a second scenario may run in parallel with logged human approval. |
 | SCOPE-002 | MUST | Keep a device × channel and a modality × device matrix; mark every cell Launch / Later (wave) / Never. An unmarked cell means Never. |
@@ -92,6 +103,10 @@ version: 0.3.1
 | SCOPE-013 | MUST | Spatial device split: PC edits · tablet checks on site · phone views & decides · TV co-views read-only (no prices, personal info or Decide) · meeting room = de-identified review · wearables/voice = Done alerts and status only. |
 | SCOPE-014 | MUST | Picture before model: cards and pushes show a server-pre-rendered static image (≤ 2 s); 3D loads only on demand. Fallback chain: 3D → multi-angle stills → 2D plan + text list of points, with the same decision, copy and task ID. |
 | SCOPE-015 | SHOULD | Non-experts (homeowner, family) default to the finished-look view described in everyday language; wiring, circuits and legend symbols are hidden until toggled. Professionals default to full layers. Same plan, same version, different default per role. |
+| SCOPE-016 | MUST | The terminal (CLI/TUI) serves developers, ops/SRE, IT admins and power users only, for query, preview/dry-run, logs/trace, retry, batch and scripting. Never route managers, homeowners or external clients to it; every business outcome must be achievable in IM/Web (no terminal-only business features). |
+| SCOPE-017 | MUST | Terminal and cards share one task ID (returned on the first output line; copy-paste works both ways; no DB keys), one set of four moments, and one state dictionary (human output = the same state names; `--json` = stable English keys mapped 1:1, never renamed after release); output links back to the same card/page/view. |
+| SCOPE-018 | MUST | Business Decide (submit, approve/return, homeowner confirm, external sends) never happens in the terminal; hand off to the decider's IM card with object + location + action. Consequential ops actions (void, delete, resend push, replay, batch, bulk render) need dry-run preview, a plain-language TTY confirmation (what, how many, which environment), and an explicit confirmation flag when non-interactive; never default-yes or proceed on timeout. |
+| SCOPE-019 | MUST | Every terminal capability works both with a human at a TTY and unattended in scripts/CI: when not a TTY, no prompts, no animation, no color; missing args fail fast with how to fix; results via exit code + stdout. Interactive wizards are only a TTY add-on, never the sole path. |
 | MENTAL-001 | MUST | Align all UI structure, states and replies with the user's business mental model; never expose internal workflow engines, DB tables, queues or routing jargon. |
 | MENTAL-002 | MUST | Distinguish 3 prefill tiers with clear signifiers: Fact (source cue), Inferred (rationale cue), Uncertain/Missing (explicit highlight/voice prompt; block silent submit). Keep raw % hidden. |
 | MENTAL-003 | MUST | Every interactive control needs a real signifier; never style passive status badges like buttons (fake affordances), and immediately disable/replace action buttons after acting, superseding or forwarding (no ghost buttons). |
@@ -105,9 +120,11 @@ version: 0.3.1
 | MENTAL-011 | MUST | Every render, plan card and homeowner confirmation shows its plan version (`方案 v3 · 12月10日`); when CAD or the plan changes, older cards/renders update in place to "已由 v4 替代" and their actions are disabled. |
 | MENTAL-012 | MUST | For non-experts, use rooms, furniture and daily actions instead of legend codes, circuit IDs or coordinates; support "tap on the render + say it" feedback, which the system resolves into a precise element reference. |
 | MENTAL-013 | SHOULD | On-site mode for installers: one hand, large targets, high contrast, one wall at a time, voice query and voice annotation, no text entry (sizes set in R10/R19). |
+| MENTAL-014 | MUST | Terminal results never lie: exit code 0 only if this command itself succeeded (failure/partial failure ≠ 0); business state is reported via the state dictionary, never as "done" (e.g. handed off to IM ≠ completed); human messages and machine output are separated, machine fields stable within a major version; batch ops report success N / failed M plus failed task IDs. |
+| MENTAL-015 | MUST | PRIN-006/MENTAL-001 stay unchanged for business surfaces. Developer surfaces (CLI, TUI, diagnostic mode) may show error codes, trace IDs and raw fields, but each error still starts with What + Why + One-step fix (MENTAL-008); model names, prompts and raw confidence only appear in an explicit diagnostic mode (`--debug`, R21 permissions); none of this flows back into business surfaces. |
 
 ## Never do
-Dashboard-style homepages · forms for inferable fields · more than 1 primary button · a custom chat UI rebuilt inside a chat app · decoration that carries no information · onboarding carousels · machine/workflow jargon · notifications that need no action · a separate login per channel · personal data on shared screens · money decisions while driving · free-form push copy · "this client doesn't support this message" with no fallback · unmarked AI guesses indistinguishable from facts · unclickable badges styled like buttons · ghost buttons left active after acting · vague "sent to your phone" hand-offs without a push notification · infinite spinners on watches · multi-question voice prompts · clearing user input or blaming users on error · graphic editing inside IM cards · homeowners editing CAD on phones · a 3D spinner as the only way to see a plan · electrical drawings with legend codes sent to homeowners for "confirmation" · renders without a version label · prices or contract terms on the TV.
+Dashboard-style homepages · forms for inferable fields · more than 1 primary button · a custom chat UI rebuilt inside a chat app · decoration that carries no information · onboarding carousels · machine/workflow jargon · notifications that need no action · a separate login per channel · personal data on shared screens · money decisions while driving · free-form push copy · "this client doesn't support this message" with no fallback · unmarked AI guesses indistinguishable from facts · unclickable badges styled like buttons · ghost buttons left active after acting · vague "sent to your phone" hand-offs without a push notification · infinite spinners on watches · multi-question voice prompts · clearing user input or blaming users on error · graphic editing inside IM cards · homeowners editing CAD on phones · a 3D spinner as the only way to see a plan · electrical drawings with legend codes sent to homeowners for "confirmation" · renders without a version label · prices or contract terms on the TV · business approvals or batch approvals in the terminal · `--yes`-by-default or timeout-as-consent for consequential ops · CLI-only business features · a separate set of state names or DB-key IDs on the terminal · commands that hang waiting for input in CI · exit code 0 with a "✓" on failure · TUI dashboards · trace IDs or error codes leaking into business cards.
 
 ## Self-check
 - [ ] Is this channel/device/modality cell marked Launch or Later in the scope matrix (not unmarked or Never)?
@@ -126,6 +143,10 @@ Dashboard-style homepages · forms for inferable fields · more than 1 primary b
 - [ ] Spatial: does each render/card/confirmation carry a version label, with older ones auto-superseded?
 - [ ] Spatial: does the homeowner see the finished look in everyday language (wiring hidden by default), the installer see one wall at a time in on-site mode, and the TV show nothing price-related or decidable?
 - [ ] Spatial: if 3D fails, does the fallback (stills → 2D plan + list) still let the user decide?
+- [ ] Terminal: is this capability for dev/ops (not business users), marked with a batch in 01 §6B.6, and achievable unattended (no prompts/color/animation without a TTY)?
+- [ ] Terminal: does it return the same task ID, state names (human) and dictionary keys (`--json`) as the card, plus a link back to the same card/page?
+- [ ] Terminal: are business decisions handed off to IM, and do consequential ops offer dry-run, a plain-language confirmation and no default-yes?
+- [ ] Terminal: does the exit code tell the truth (batch: success N / failed M), and do error codes/trace IDs stay on developer surfaces only?
 
 ## Source
-Full rationale, counter-examples and references: `docs/ux-spec/00-vision.md`, `docs/ux-spec/01-scope-matrix.md` (§6A for spatial design), `docs/ux-spec/02-personas-mental-models.md` (Appendix A for spatial personas).
+Full rationale, counter-examples and references: `docs/ux-spec/00-vision.md`, `docs/ux-spec/01-scope-matrix.md` (§6A spatial design, §6B terminal CLI/TUI), `docs/ux-spec/02-personas-mental-models.md` (Appendix A spatial personas, Appendix B developer/ops personas).

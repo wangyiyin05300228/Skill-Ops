@@ -9,7 +9,7 @@
 - [x] R02 · **Steve Jobs** — 终端 × 渠道 × 模态矩阵；界定首发场景，砍掉非核心 → `01-scope-matrix.md`
 - [x] R03 · **Don Norman** — 心智模型、可供性、反馈与映射；用户画像（员工/管理者/客户/家庭成员） → `02-personas-mental-models.md`
 - [x] H01 · **Steve Jobs**（处理人类反馈）— 将「空间设计与渲染（CAD 关联 + 布线 / 电器安装外观渲染）」作为第二条英雄旅程纳入 `01-scope-matrix.md`：重新评估电视 / 家庭带屏、视频、CAD 文件等格子，给出首发 / 后续 / 永不；界定「卡片 vs 页面」分工；在 `02-personas-mental-models.md` 补充业主、设计师 / 电气工程师、施工安装人员三类画像（附录形式）；处理完后把 ITERATION_LOG 中对应的 HUMAN FEEDBACK 状态改为「已处理」
-- [ ] H02 · **Steve Jobs**（处理人类反馈 #2）— 把终端（CLI / TUI）作为 Workbench 交互面纳入 `01-scope-matrix.md`：终端角色（开发者 / 运维的「深处理 + 自动化」）、渠道 × 终端与模态 × 终端格子及批次、CLI 与 IM / Web 共享四个时刻 / 任务编号 / 状态名；在 `02-personas-mental-models.md` 补充附录 B「开发者 / 运维」画像；处理完后把对应 HUMAN FEEDBACK 状态改为「范围已处理，其余由各轮吸收」
+- [x] H02 · **Steve Jobs**（处理人类反馈 #2）— 把终端（CLI / TUI）作为 Workbench 交互面纳入 `01-scope-matrix.md`：终端角色（开发者 / 运维的「深处理 + 自动化」）、渠道 × 终端与模态 × 终端格子及批次、CLI 与 IM / Web 共享四个时刻 / 任务编号 / 状态名；在 `02-personas-mental-models.md` 补充附录 B「开发者 / 运维」画像；处理完后把对应 HUMAN FEEDBACK 状态改为「范围已处理，其余由各轮吸收」
 - [ ] R04 · **服务设计师（Marc Stickdorn 视角）** — 端到端用户旅程地图：发现 → 发起 → 委托 Agent → 等待 → 确认 → 交付 → 追溯（报销 + 空间设计两条英雄旅程） → `03-user-journeys.md`
 - [ ] R05 · **信息架构师（Peter Morville 视角）** — 信息架构、导航、对象模型（任务/文件/会话/审批）；导航定位（面包屑、当前位置、可返回）、CLI 子命令与 IM 动作词同名（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `04-information-architecture.md`
 
