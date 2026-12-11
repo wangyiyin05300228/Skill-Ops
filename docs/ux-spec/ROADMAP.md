@@ -43,7 +43,7 @@
 
 ## Phase 4.6 — 终端交互面（人类反馈 2026-12-10 #2 新增）
 
-- [ ] R17d · **CLI 设计专家（CLIG / GitHub CLI / ripgrep 视角）** — 终端 CLI / TUI 专章：stdout / stderr 分离、退出码规范、管道与重定向、`--help` / `man` 带示例、`--json` 机器可读输出、`--quiet` / `NO_COLOR` 静默模式、别名与脚本化、进度与 Ctrl+C 干净退出、dry-run 与高危操作保护、TUI 焦点与快捷键；与 IM / Web 共享任务编号与状态名 → `22-cli-tui.md`（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`）
+- [x] R17d · **CLI 设计专家（CLIG / GitHub CLI / ripgrep 视角）** — 终端 CLI / TUI 专章：stdout / stderr 分离、退出码规范、管道与重定向、`--help` / `man` 带示例、`--json` 机器可读输出、`--quiet` / `NO_COLOR` 静默模式、别名与脚本化、进度与 Ctrl+C 干净退出、dry-run 与高危操作保护、TUI 焦点与快捷键；与 IM / Web 共享任务编号与状态名 → `22-cli-tui.md`（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`）
 
 ## Phase 5 — 质量维度
 

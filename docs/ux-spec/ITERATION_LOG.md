@@ -4,6 +4,24 @@
 
 ---
 
+## R17d · 2026-12-10 20:47 PST · CLI 设计专家（CLIG / GitHub CLI / ripgrep 视角） · 终端 CLI 与 TUI 交互规范
+
+> "一条好命令同时伺候两位读者：屏幕前赶时间的工程师，和凌晨三点在 CI 里无人值守跑脚本的管道。它绝不把报错和进度条倒进 `stdout` 污染下游，绝不用退出码 `0` 掩饰半截失败，也绝不在没有 TTY 的时候卡死等一个永远不会来的回车。把人读的简洁与机读的稳定焊死在同一套任务编号、状态字典和动作词表上——终端就是 Workbench 最诚实、最锋利的那一面。"
+
+- **关键决策**
+  - **`stdout`/`stderr` 严格分轨与确定性退出码表（`CLI-001`、`CLI-002`）**：主数据、任务 ID 与 `--json`/`--jsonl` 走 `stdout`；错误、警告、进度、交互提示与 `--debug` 日志走 `stderr`（默认不刷 `INFO`/`DEBUG` 日志级前缀）。锁定 POSIX + 业务语义退出码契约：`0` 完全成功（含查询命中 0 条空列表）· `1` 运行/网络错误 · `2` 用法/参数错误 · `3` 认证失败 · `4` 权限不足 · `5` 对象未找到 · `6` 状态冲突或调用保留业务决定词（`IA-006`/`SCOPE-018`）· `7` 批量部分失败（`MENTAL-014`）· `130` `Ctrl+C` · `143` `SIGTERM`，绝不占用 `126`/`127`/`128+N` 系统保留段。
+  - **逐流 TTY 探测、管道组合与示例优先自包含帮助（`CLI-003`、`CLI-004`）**：分别对 `stdin`/`stdout`/`stderr` 做 `isatty` 探测（`stdout` 进管道自动禁色/禁动画/禁分页切稳定行或 JSON，同时保留 `stderr` 人类进度与报错）；支持 `-` 读入管道任务 ID/文件，期待 stdin 却连着 TTY 且无参数时立即报错退出 `2` 防挂起；`-h`/`--help`（永不重载，退出 `0`）、`wb help` 与 `man` 以 2–4 条带真实任务编号的示例打头，拼写错误给 `Did you mean` 建议。
+  - **`--json` 主版本 Schema 稳定与色彩/静默/配置优先级（`CLI-005`~`007`）**：支持 `--json [fields]`（可选 `--jq`）与 `--jsonl`（NDJSON），主版本内字段与状态字典 v1 枚举只增不删不改名，金额用十进制字符串 + ISO 4217 `currency`（防浮点误差）、时间用 RFC 3339，批量固定含 `summary` 与 `results[]`；确立色彩严格优先级 `--no-color`/`--color=never` > `--color=always` > 非空 `NO_COLOR`（no-color.org） > `TERM=dumb` > 非空非 0 `CLICOLOR_FORCE` > `isatty(stream)`；提供 `-q`/`--quiet`、全局保留标志表（禁歧义 `-v`、禁命令行传密钥）、`WB_PAGER`/`PAGER` 分页、`wb alias` 与 shell 补全。
+  - **信号清理、非交互高危护栏与 Agent 终端执行边界（`CLI-008`、`CLI-009`）**：捕获 `SIGINT`（`130`）/`SIGTERM`（`143`）立即取消阻塞 I/O、释放锁、恢复终端状态并在 `stderr` 打印 1 行诚实状态与 `wb task watch <ID>` 恢复命令，`SIGPIPE` 静默退出不打堆栈；有后果运维操作执行 `--dry-run` → TTY 默认 `N` 确认 → 非 TTY 强制 `--confirm`（`void` 须附 `--reason`）三步门禁；调用 6 个保留业务决定词零执行并退出 `6`；明确回应 `01-` §6B.6 留待论证项——Agent 终端辅助仅 L0 只读可直接执行，L1/L2 写操作第一阶段只输出带 `--dry-run` 的建议命令，绝不自动带 `--confirm`。
+  - **TUI 两项唯一职责、Alt-Screen 退场与读屏友好模式（`CLI-010`）**：承接 `LAYOUT-008`/`009`，明确短补参（`≤ 3` 选项）走主屏内联留 1 行已选结论，长 `watch` 日志进 alt-screen 退出后恢复终端并在主屏留 1 行最终状态摘要；新增 `WB_ACCESSIBLE_PROMPTER=1` 线性编号/节点播报模式（对标 `GH_ACCESSIBLE_PROMPTER`，为 R19 无障碍专章铺路）。本轮无新增视觉令牌文件（复用 `tokens/color.json`/`typography.json`/`motion.json`）。
+- **变更文件**：`docs/ux-spec/22-cli-tui.md`（新增，`CLI-001`~`010`）、`skills/workbench-ux/SKILL.md`（v0.17.4：更新 Developer terminal surface 小节，新增 `CLI-001`~`010`、Never do、3 条 Self-check 与 Source）、`docs/ux-spec/ROADMAP.md`（勾选 R17d）、`docs/ux-spec/ITERATION_LOG.md`
+- **待议问题（需要人类输入）**
+  1. **生产环境批量运维的双重保险强度**：`CLI-009` 规定非交互 CI 下执行高危运维必须传 `--confirm`（`void` 须附 `--reason`）。对于生产环境批量操作（如影响 `≥ 10` 条任务的 `remind` 或重渲染），是否要求必须显式传入 `--env prod`（禁止隐式依赖本地默认 config 指向 `prod`）以彻底杜绝误射？
+  2. **`wb` 命令的分发形态与技术栈偏好**：`CLI-004`/`005` 要求随包提供离线 `man` 页、shell 补全与内置轻量 `--jq` 过滤。工程上倾向用单二进制静态编译（Go / Rust，零运行时依赖、启动 `< 30ms`），还是基于现有 Node.js/TypeScript 生态分发？
+- **交接给 R18（Jakob Nielsen · 十大可用性启发式全面评审与完整评审表 · `23-review-rubric.md`）**：Phase 4.6（终端交互面）已收官，至此全部核心交互面（IM 卡片、自有页面、语音、多模态/表单、Agent 协同、动效、空间 CAD/渲染、终端 CLI/TUI）规范均已齐备。请进入 **Phase 5 质量维度**：① 用 Nielsen 十大启发式对全套 `00-`~`22-` 做一次系统体检，揪出跨章遗漏或潜在冲突；② 以 [`inputs/2026-12-10-ux-review-framework.md`](inputs/2026-12-10-ux-review-framework.md)（七维度 + Web + 终端 + 现代维度 + 一句话评审清单）为骨架，产出 `23-review-rubric.md` 完整评审表，逐项映射规则 ID、可验证通过标准与评分/抽检方法。
+
+---
+
 ## R17c · 2026-12-10 20:42 PST · Steve Jobs · 空间场景评审：看见 → 比较 → 决定（修订 `20-` / `21-`）
 
 > "业主不是来学 CAD 的，也不是来欣赏你们的渲染管线参数的——他们只想在 3 秒内看清自己的新家，比较一下改前改后，然后放心地拍板。凡是不能服务于「看见 → 比较 → 决定」的按钮、图层、透视档位和术语，在业主面前全都是噪音。把工程的复杂性彻底锁在设计师和工地的门后，把纯粹、安静、一眼看懂的家还给业主。"
