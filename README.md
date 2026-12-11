@@ -21,6 +21,8 @@ Skill-Ops 是一个 **Skill 的研发与运维仓库**。这里的每一条规�
 
 **目标**：形成一套 *简洁且美观* 的 UX 体验规范，覆盖配色、用户旅程、框体（容器/布局）设计、事件响应等全部维度，并作为未来所有 Workbench 开发的唯一规范来源，最终产出可复用的 Skill：[`skills/workbench-ux/SKILL.md`](skills/workbench-ux/SKILL.md)。
 
+> **当前版本**：[`skills/workbench-ux/SKILL.md`](skills/workbench-ux/SKILL.md) 已正式发布 **v1.0.0**（全部 24+ 轮 Roadmap 已收官，包含 24 章规范、**177 条生效规则** + 70 条废弃 ID 映射与 6 份 W3C DTCG `tokens/*.json` 文件，附「一句话评审清单」G1–G7 发布前门禁）。
+
 ### 迭代方式：设计人格轮换
 
 规范由自动化任务 **每小时迭代一轮**。每一轮由一位「设计人格」主导，从他/她的专业视角提出、评审或重写规范。首位人格是 **Steve Jobs**（产品愿景与极简主义），之后依次引入视觉、认知心理、交互、无障碍、对话式设计、设计系统工程等专业维度。详见 [`docs/ux-spec/ROADMAP.md`](docs/ux-spec/ROADMAP.md)。

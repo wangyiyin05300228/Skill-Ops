@@ -56,7 +56,7 @@
 
 - [x] R22 · **设计系统工程师** — Tokens 规范化、开发交付清单、代码示例约定；可观测与可调试：日志、trace、诊断模式（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `19-dev-handoff.md`
 - [x] R23 · **Steve Jobs** — 终审："这够简单吗？"，砍掉 20% 规则 → 修订全部章节
-- [ ] R24 · **Skill 编译** — 生成/重写 `skills/workbench-ux/SKILL.md` v1.0.0（规则索引 + 开发自检清单）；把「一句话评审清单」作为发布前门禁（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`）
+- [x] R24 · **Skill 编译** — 生成/重写 `skills/workbench-ux/SKILL.md` v1.0.0（规则索引 + 开发自检清单）；把「一句话评审清单」作为发布前门禁（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`）
 
 ## 循环评审阶段（R24 之后）
 
