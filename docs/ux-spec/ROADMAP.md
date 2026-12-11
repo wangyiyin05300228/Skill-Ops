@@ -8,13 +8,14 @@
 - [x] R01 · **Steve Jobs** — 产品愿景、"一句话说清 Workbench 是什么"、5 条以内的核心设计原则、说"不"的清单 → `00-vision.md`
 - [x] R02 · **Steve Jobs** — 终端 × 渠道 × 模态矩阵；界定首发场景，砍掉非核心 → `01-scope-matrix.md`
 - [x] R03 · **Don Norman** — 心智模型、可供性、反馈与映射；用户画像（员工/管理者/客户/家庭成员） → `02-personas-mental-models.md`
-- [ ] R04 · **服务设计师（Marc Stickdorn 视角）** — 端到端用户旅程地图：发现 → 发起 → 委托 Agent → 等待 → 确认 → 交付 → 追溯 → `03-user-journeys.md`
+- [ ] H01 · **Steve Jobs**（处理人类反馈）— 将「空间设计与渲染（CAD 关联 + 布线 / 电器安装外观渲染）」作为第二条英雄旅程纳入 `01-scope-matrix.md`：重新评估电视 / 家庭带屏、视频、CAD 文件等格子，给出首发 / 后续 / 永不；界定「卡片 vs 页面」分工；在 `02-personas-mental-models.md` 补充业主、设计师 / 电气工程师、施工安装人员三类画像（附录形式）；处理完后把 ITERATION_LOG 中对应的 HUMAN FEEDBACK 状态改为「已处理」
+- [ ] R04 · **服务设计师（Marc Stickdorn 视角）** — 端到端用户旅程地图：发现 → 发起 → 委托 Agent → 等待 → 确认 → 交付 → 追溯（报销 + 空间设计两条英雄旅程） → `03-user-journeys.md`
 - [ ] R05 · **信息架构师（Peter Morville 视角）** — 信息架构、导航、对象模型（任务/文件/会话/审批） → `04-information-architecture.md`
 
 ## Phase 2 — 视觉语言
 
 - [ ] R06 · **Jony Ive** — 视觉哲学、材质感、留白与层级 → `05-visual-language.md`
-- [ ] R07 · **色彩专家（Josef Albers 视角）** — 配色系统：品牌色、中性色、语义色、亮/暗模式、与飞书/微信/WhatsApp 原生色共存 → `06-color.md` + `tokens/color.json`
+- [ ] R07 · **色彩专家（Josef Albers 视角）** — 配色系统：品牌色、中性色、语义色、亮/暗模式、与飞书/微信/WhatsApp 原生色共存；为电气布线行业色（相线 / 零线 / 地线、强电 / 弱电）预留专用色板，不与品牌色、语义色冲突 → `06-color.md` + `tokens/color.json`
 - [ ] R08 · **字体与图标设计师** — 中英混排字体栈、字号阶梯、图标风格 → `07-typography-iconography.md` + `tokens/typography.json`
 - [ ] R09 · **Dieter Rams** — 用"好设计十原则"审查 R01–R08，删减冗余 → 修订既有章节
 
@@ -31,6 +32,12 @@
 - [ ] R15 · **Luke Wroblewski** — 多模态输入：拍照/图片、文件上传（结构化/半结构化）、表单与解析结果确认 → `13-multimodal-input.md`
 - [ ] R16 · **AI 交互设计师** — Personal Agent ↔ Workbench 联动：委托、上下文接力、置信度呈现、人在回路确认、可解释性 → `14-agent-collaboration.md`
 - [ ] R17 · **动效设计师** — 动效原则、时长曲线、加载与过渡 → `15-motion.md` + `tokens/motion.json`
+
+## Phase 4.5 — 空间设计与渲染（人类反馈 2026-12-10 新增）
+
+- [ ] R17a · **空间交互设计师（CAD / 3D 交互视角）** — CAD 关联与图形交互：图纸导入与关联（DWG / DXF，后续 IFC / BIM）、图层与构件选中、视角导航（缩放 / 平移 / 旋转，触控 vs 鼠标）、点位放置与拖动吸附、测量与标注、撤销 / 重做、多人协同标注；按终端分工（PC 编辑、平板现场、手机查看与批注） → `20-spatial-cad-interaction.md`
+- [ ] R17b · **可视化渲染专家（建筑可视化 / 实时渲染视角）** — 房屋布线与电器安装后的外观渲染：渲染质量分级（示意 / 写实）、渐进式预览与长任务进度、安装前后对比、布线可见性切换（显示 / 隐藏线路、透视墙体）、IM 卡片中的效果图呈现与跳转、电视 / 平板的家庭共看模式、性能与降级 → `21-rendering-visualization.md` + `tokens/wiring-color.json`
+- [ ] R17c · **Steve Jobs** — 空间场景评审：业主能否 3 秒看懂效果图并拍板？砍掉专业噪音，只留「看见 → 比较 → 决定」 → 修订 `20-` / `21-`
 
 ## Phase 5 — 质量维度
 
