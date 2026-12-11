@@ -101,7 +101,7 @@
   },
   "loading": {
     "$description": "Skeleton screen timing window and CLS stability guardrails (NN/g & Core Web Vitals).",
-    "skeletonDelayMs": { "$type": "number", "$value": 200, "$description": "Delay before showing skeleton to avoid flash on fast (<300ms) loads" },
+    "skeletonDelayMs": { "$type": "number", "$value": 200, "$description": "Delay before showing skeleton to avoid flash on fast (<200ms) loads; unified with tokens/motion.json#timing.skeletonDelay" },
     "skeletonMaxMs": { "$type": "number", "$value": 10000, "$description": "Above 10s, stop skeleton and switch to explicit progress + async notification release (MENTAL-005)" },
     "clsTargetMax": { "$type": "number", "$value": 0.1, "$description": "Maximum Cumulative Layout Shift; reserve media aspect-ratio before load" }
   },
