@@ -4,6 +4,24 @@
 
 ---
 
+## R08 · 2026-12-10 19:29 PST · 字体与图标设计师 · 中英混排字体栈、字号阶梯、多媒介排版与图标/工程符号体系
+
+> "好的排版在被读完之前不会让你注意到它的存在；好的图标在文字之前给出方向，却从不替代文字讲不清的事。当一块屏幕里同时装着中文事由、英文编号 `EXP-261210-0042` 和报销金额 `¥45.00`，真正的专业感来自毫厘不差的基线、对齐的数字和克制的线条。"
+
+- **关键决策**
+  - **系统原生中英混排字体栈，零中文字体包下载（`TYPO-001`）**：自有页面统一使用 `Inter / SF Pro + 苹方 / 鸿蒙黑体 / MiSans / 微软雅黑 / 思源黑体` 原生字体栈，杜绝多 MB 中文字体阻塞 2s/5s 首屏预算（`SCOPE-014`）；原生 IM 卡片 100% 服从宿主字体；CLI/JSON/trace ID 使用等宽字体栈 `fontFamily.mono`。
+  - **金额、编号与尺寸强制等宽对齐数字（`TYPO-002`）+ W3C CLREQ 混排规范（`TYPO-004`）**：所有货币金额、任务编号、版本号、日期/ETA 与 CAD 尺寸强制启用 `tabular-nums lining-nums` 及 `nowrap` 防断行（支持时开启斜杠零 `zero` 区分 `0`/`O`）；遵循 W3C CLREQ 保持中英/数字一致微距、**严禁中文伪斜体**、全角中文标点与 `1.50–1.65` 正文行高。
+  - **6 阶语义字号与 12px 中文硬底线（`TYPO-003`、`tokens/typography.json`）**：收敛为 `kpi 28px`（`heading-0`，WCAG 大字 ≥ 24px）/ `title 20px` SemiBold（`heading-2`，≥ 18.66px 粗）/ `section 16px`（`heading`）/ `body 14–15px`（`normal`）/ `meta 13px`（`notation`）/ `caption 12px`（`notation`，定位行与微标签），严格映射 R06 三阶层级与飞书 `text_size`；仅用 `400/500/600` 三阶字重，禁用 `100–300` 细体与飞书 `x-small 10px`。
+  - **物理距离与 CLI 列宽适配（`TYPO-005`）**：页面支持 200% 动态字号放大不遮挡（WCAG 1.4.4）；施工现场 `mode.onsite`（16px 起步 / 18px Medium 正文 / 24px Bold 标题 / 32px Bold 尺寸）；电视 3 米共看 `mode.tv`（≥ 28px 起步 / 角落版本标 32px / 标题 48px，对齐 10-foot UI）；CLI 混排表格强制按 Unicode East Asian Width（`wcwidth`，汉字 = 2 列）对齐，窄终端自动竖排降级。
+  - **统一 24px 几何线框图标 + 状态轮廓双重编码 + CAD 工程符号隔离（`ICON-001`~`004`）**：`24×24px` 网格、`1.75px` 均等线宽、圆头圆角；常态线框，激活态与高显著语义态实心；零装饰行图标、非通用动作必配词表文字、禁止在结构化 UI/卡片用彩色系统 Emoji（纯文本/CLI 统一用 `●`/`○`/`✓`/`!`/`×`/`·`）；平静语气配 6px 圆点，`positive`/`warning`/`danger` 配独特轮廓图标 + 文字；CAD 电气符号严格隔离在 GB/T 4728 / IEC 60617 工程符号域，绝不与 UI 图标混用，业主默认外观视图隐藏。
+- **变更文件**：`docs/ux-spec/07-typography-iconography.md`（新增，`TYPO-001`~`005`、`ICON-001`~`004`）、`tokens/typography.json`（新增，字体栈/字重/数字特性/6 阶字号/现场·电视·手表模式/图标网格与 CLI 符号令牌）、`skills/workbench-ux/SKILL.md`（v0.8.0：新增字体与图标小节、9 条规则、Never do、4 条自检、更新 Source）、`docs/ux-spec/ROADMAP.md`（勾选 R08）、`docs/ux-spec/ITERATION_LOG.md`
+- **待议问题（需要人类输入）**
+  1. **开源图标库选型**：本轮定义了 `24×24px / 1.75px / round` 的几何线框图标规范。工程落地时建议以 **Lucide**（MIT 协议、24px 网格、支持 1.75px/2px 线宽）或 **Phosphor**（支持 Regular/Fill 双权切换）作为基础业务图标库，是否同意？还是公司已有自研图标库？
+  2. **西文与数字 Webfont 取舍**：本轮禁止加载中文字体包（`TYPO-001`），但 `Inter`（仅拉丁+数字子集，约 20–30 KB WOFF2）是否允许在 Web 端按需引入以统一 Windows 与 macOS 的金额数字观感，还是严格 100% 零 Webfont 仅用各端系统字体？
+- **交接给 R09（Dieter Rams · "好设计十原则"全面审查 R01–R08）**：Phase 1（愿景/范围/心智/旅程/信息架构）与 Phase 2（视觉哲学/色彩/字体与图标）已全部合拢，当前累计规则约 80+ 条、Token 文件 3 份（`surface.json` / `color.json` / `typography.json`）。请以「好设计十原则」（尤其是「少即是多」「诚实」「克制」「彻底到最后一个细节」）通审 `00-` 至 `07-` 全部章节与 `SKILL.md`：① 识别并合并跨章重复或过度细碎的规则（按 PROTOCOL 标 `Deprecated` 并给出替代，不静默删除）；② 检查 `tokens/surface.json`、`color.json`、`typography.json` 之间是否存在字段重叠或命名不一致（例如 `opacity.receded` vs `surface.textReceded`、`mode.onsite` 跨文件命名）；③ 为 Phase 3（R10 布局框体）清出干净、无矛盾的视觉基线。
+
+---
+
 ## R07 · 2026-12-10 19:23 PST · 色彩专家（Josef Albers 视角） · 配色系统：宿主共存、亮/暗表面阶梯、5 语气与电气布线专用色板
 
 > "在视觉感知中，色彩几乎从不以它物理上的本来面目出现。同样的蓝放在飞书里显得隐身，放在微信里显得冷静；同样的红放在审批卡上是告警，放在电气图上却是 C 相火线。"

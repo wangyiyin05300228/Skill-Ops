@@ -1,0 +1,224 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Workbench UX typography & iconography tokens (R08 Typography & Iconography Designer). Defines system-native CJK+Latin font stacks, 6-step semantic type scale mapped to R06 3 visual tiers and Feishu Card JSON 2.0 text_size enums, WCAG 2.2 AA large-text alignment (COLOR-006), physical-distance modes (on-site / TV 3m / watch / CLI), and unified 24px outline/filled icon grid tokens.",
+  "fontFamily": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "SF Pro Text",
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "HarmonyOS Sans SC",
+        "MiSans",
+        "Microsoft YaHei UI",
+        "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
+      "$description": "System-native CJK + Latin stack for owned pages (Web, Mini Program, Feishu web app). Zero CJK webfont downloads. Native IM cards defer to host system font."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono",
+        "SF Mono",
+        "Cascadia Mono",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "PingFang SC",
+        "Microsoft YaHei",
+        "monospace"
+      ],
+      "$description": "Monospace stack for CLI/TUI, --json output, trace IDs, diagnostic logs, and copyable code/ID snippets."
+    }
+  },
+  "fontWeight": {
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Body text, supporting facts, location lines, breadcrumbs, metadata."
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$description": "Button labels, field labels, status micro-tags, on-site body."
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "Decision titles, page headings, KPI amounts, section headers. Never use 100-300 (thin/light) or 800-900 (heavy/black) on CJK."
+    },
+    "bold": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Reserved for on-site high-contrast headings (mode.onsite) and TV 3m headings (mode.tv) only."
+    }
+  },
+  "fontFeature": {
+    "tabular": {
+      "$type": "string",
+      "$value": "tnum 1, lnum 1",
+      "$description": "Mandatory font-variant-numeric: tabular-nums lining-nums for amounts (¥45.00), task IDs (EXP-261210-0042), versions (v3), dates, ETAs, and CAD dimensions."
+    },
+    "idDisambiguated": {
+      "$type": "string",
+      "$value": "tnum 1, zero 1",
+      "$description": "Tabular numerals + slashed zero where supported for task IDs and CLI/trace IDs to separate 0 vs O."
+    }
+  },
+  "typeScale": {
+    "$description": "6 semantic steps mapped strictly to R06 3 visual tiers (max 3 tiers per view, VIS-004). Standard base for Phone / PC / Tablet.",
+    "kpi": {
+      "tier": { "$type": "string", "$value": "tier-1-focal" },
+      "fontSize": { "$type": "dimension", "$value": "28px" },
+      "lineHeight": { "$type": "dimension", "$value": "34px" },
+      "fontWeight": { "$type": "fontWeight", "$value": 600 },
+      "letterSpacing": { "$type": "dimension", "$value": "-0.02em" },
+      "fontVariantNumeric": { "$type": "string", "$value": "tabular-nums lining-nums" },
+      "wcagLargeText": { "$type": "boolean", "$value": true },
+      "feishuTextSize": { "$type": "string", "$value": "heading-0" },
+      "$description": "Primary monetary amount (¥45.00) or single key metric. Max 1 per card/view."
+    },
+    "title": {
+      "tier": { "$type": "string", "$value": "tier-1-focal" },
+      "fontSize": { "$type": "dimension", "$value": "20px" },
+      "lineHeight": { "$type": "dimension", "$value": "28px" },
+      "fontWeight": { "$type": "fontWeight", "$value": 600 },
+      "letterSpacing": { "$type": "dimension", "$value": "-0.01em" },
+      "wcagLargeText": { "$type": "boolean", "$value": true },
+      "feishuTextSize": { "$type": "string", "$value": "heading-2" },
+      "$description": "Decision title and page main heading (>= 18.66px bold meets WCAG 2.2 AA large text)."
+    },
+    "section": {
+      "tier": { "$type": "string", "$value": "tier-2-content" },
+      "fontSize": { "$type": "dimension", "$value": "16px" },
+      "lineHeight": { "$type": "dimension", "$value": "24px" },
+      "fontWeight": { "$type": "fontWeight", "$value": 600 },
+      "letterSpacing": { "$type": "dimension", "$value": "0em" },
+      "wcagLargeText": { "$type": "boolean", "$value": false },
+      "feishuTextSize": { "$type": "string", "$value": "heading" },
+      "$description": "Task page section headings (Versions, Decisions, Files) and card sub-headings."
+    },
+    "body": {
+      "tier": { "$type": "string", "$value": "tier-2-content" },
+      "fontSize": { "$type": "dimension", "$value": "14px" },
+      "fontSizeMobilePage": { "$type": "dimension", "$value": "15px" },
+      "lineHeight": { "$type": "dimension", "$value": "22px" },
+      "fontWeight": { "$type": "fontWeight", "$value": 400 },
+      "buttonFontWeight": { "$type": "fontWeight", "$value": 500 },
+      "letterSpacing": { "$type": "dimension", "$value": "0em" },
+      "wcagLargeText": { "$type": "boolean", "$value": false },
+      "feishuTextSize": { "$type": "string", "$value": "normal" },
+      "$description": "Primary facts, descriptions, and action button labels (14px on PC/IM cards, 15px on owned mobile pages)."
+    },
+    "meta": {
+      "tier": { "$type": "string", "$value": "tier-3-meta" },
+      "fontSize": { "$type": "dimension", "$value": "13px" },
+      "lineHeight": { "$type": "dimension", "$value": "20px" },
+      "fontWeight": { "$type": "fontWeight", "$value": 400 },
+      "letterSpacing": { "$type": "dimension", "$value": "0em" },
+      "wcagLargeText": { "$type": "boolean", "$value": false },
+      "feishuTextSize": { "$type": "string", "$value": "notation" },
+      "$description": "Breadcrumbs, prefill rationale cues, timestamps, handler + ETA secondary text."
+    },
+    "caption": {
+      "tier": { "$type": "string", "$value": "tier-3-meta" },
+      "fontSize": { "$type": "dimension", "$value": "12px" },
+      "lineHeight": { "$type": "dimension", "$value": "18px" },
+      "fontWeight": { "$type": "fontWeight", "$value": 400 },
+      "badgeFontWeight": { "$type": "fontWeight", "$value": 500 },
+      "letterSpacing": { "$type": "dimension", "$value": "0.01em" },
+      "wcagLargeText": { "$type": "boolean", "$value": false },
+      "feishuTextSize": { "$type": "string", "$value": "notation" },
+      "$description": "Card location line (VIS-005), status micro-tags, CAD scale captions. Hard minimum floor: 12px for CJK; never use 10px (x-small)."
+    }
+  },
+  "mode": {
+    "onsite": {
+      "$description": "High-legibility enlarged typography for installers in bright sunlight / dust / gloved operation (MENTAL-013, VIS-010).",
+      "minSize": { "$type": "dimension", "$value": "16px" },
+      "body": {
+        "fontSize": { "$type": "dimension", "$value": "18px" },
+        "lineHeight": { "$type": "dimension", "$value": "26px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 500 }
+      },
+      "title": {
+        "fontSize": { "$type": "dimension", "$value": "24px" },
+        "lineHeight": { "$type": "dimension", "$value": "32px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 700 }
+      },
+      "kpi": {
+        "fontSize": { "$type": "dimension", "$value": "32px" },
+        "lineHeight": { "$type": "dimension", "$value": "38px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 700 }
+      }
+    },
+    "tv": {
+      "$description": "10-foot / 3-meter viewing distance typography for TV & home display co-viewing (SCOPE-013, VIS-009). Scaled for 1080p logical canvas.",
+      "minSize": { "$type": "dimension", "$value": "28px" },
+      "cornerLabel": {
+        "fontSize": { "$type": "dimension", "$value": "32px" },
+        "lineHeight": { "$type": "dimension", "$value": "42px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 600 },
+        "$description": "Quiet corner room & version label (e.g. 客厅 · 方案 v3)."
+      },
+      "title": {
+        "fontSize": { "$type": "dimension", "$value": "48px" },
+        "lineHeight": { "$type": "dimension", "$value": "60px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 700 }
+      }
+    },
+    "watch": {
+      "$description": "Glanceable wrist typography (SCOPE-004). Max 2 lines per title.",
+      "minSize": { "$type": "dimension", "$value": "12px" },
+      "body": {
+        "fontSize": { "$type": "dimension", "$value": "15px" },
+        "lineHeight": { "$type": "dimension", "$value": "20px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 400 }
+      },
+      "kpi": {
+        "fontSize": { "$type": "dimension", "$value": "24px" },
+        "lineHeight": { "$type": "dimension", "$value": "28px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 600 }
+      }
+    }
+  },
+  "icon": {
+    "$description": "Unified geometric UI icon system. Strictly isolated from CAD engineering symbols (GB/T 4728 / IEC 60617).",
+    "grid": {
+      "viewBox": { "$type": "dimension", "$value": "24px" },
+      "liveArea": { "$type": "dimension", "$value": "20px" },
+      "padding": { "$type": "dimension", "$value": "2px" },
+      "strokeWidthDefault": { "$type": "dimension", "$value": "1.75px" },
+      "strokeWidthSmall": { "$type": "dimension", "$value": "1.5px", "$description": "Used at 14px-16px sizes to avoid stroke crowding." },
+      "strokeWidthLarge": { "$type": "dimension", "$value": "2px", "$description": "Used at 24px-32px and on-site mode." },
+      "strokeLinecap": { "$type": "string", "$value": "round" },
+      "strokeLinejoin": { "$type": "string", "$value": "round" }
+    },
+    "size": {
+      "xs": { "$type": "dimension", "$value": "14px", "$description": "Inline with 12-13px meta, breadcrumbs, status micro-tags." },
+      "sm": { "$type": "dimension", "$value": "16px", "$description": "Inline with 14-15px body text and action buttons." },
+      "md": { "$type": "dimension", "$value": "20px", "$description": "Top-bar navigation (回到对话), list leading icons, toolbar controls." },
+      "lg": { "$type": "dimension", "$value": "24px", "$description": "Standalone actions, empty states, minimum size for on-site mode." },
+      "xl": { "$type": "dimension", "$value": "32px", "$description": "On-site primary touch actions and high-salience result banners." }
+    },
+    "statusDot": {
+      "diameter": { "$type": "dimension", "$value": "6px", "$description": "Quiet status dot paired with text for action/progress/receded tones (VIS-006)." }
+    },
+    "cliSymbol": {
+      "$description": "Minimal monochrome Unicode symbols shared by CLI/TUI and plain-text channel fallbacks (VIS-010, COLOR-010).",
+      "action": { "$type": "string", "$value": "●" },
+      "progress": { "$type": "string", "$value": "○" },
+      "positive": { "$type": "string", "$value": "✓" },
+      "warning": { "$type": "string", "$value": "!" },
+      "danger": { "$type": "string", "$value": "×" },
+      "receded": { "$type": "string", "$value": "·" }
+    }
+  }
+}
