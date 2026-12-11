@@ -4,6 +4,24 @@
 
 ---
 
+## R12 · 2026-12-10 19:55 PST · Brad Frost（Atomic Design） · 组件清单与层级：原子/分子/组织/模板与跨宿主映射
+
+> "我们不是在设计零散的页面，而是在设计一套能把页面拼出来的系统。原子设计不是为了制造五层官僚目录，而是让每一个原子、分子、组织都能经得起真实数据、极端字符与最受限渠道的拷打——从 280px 的 WhatsApp 卡片到 27 寸的 CAD 工作区，同一套积木，零重复造轮子。"
+
+- **关键决策**
+  - **五级原子层级与严格单向依赖（`COMP-001`、`COMP-003`）**：建立 `Tokens → Atoms (A01–A10) → Molecules (M01–M10) → Organisms (O01–O08) → Templates (T01–T06) → Pages/Cards` 五级结构。所有原子 100% 绑定 `tokens/*.json` 语义令牌，自动响应亮/暗模式、`mode.onsite`、`mode.tv`、`mode.watch` 与 `NO_COLOR`，严禁硬编码样式或为单一物理模式复制分支组件。
+  - **跨宿主组件映射门禁（`COMP-002`）**：给出自有页面、飞书 JSON 2.0、WhatsApp Cloud API、企业微信模板卡片与 CLI/TUI 的完整组件映射表。凡进入 IM 卡片的分子/组织必须与 `Abstract Card IR`（`CHANNEL-001`）对齐并可映射到最受限渠道（WhatsApp），防止设计系统退化为单一宿主私有库。
+  - **六大核心业务分子不可变契约（`COMP-004`、`COMP-005`）**：承接 R11 交接，将 `M01 LocationLine`（顶边 12px 纯文本无胶囊）、`M02 StatusBadge`（5 语气、非按钮、不进动作栏）、`M03 PrefillField`（事实/推断/存疑三档，钱和人永不推断，存疑阻断静默提交）、`M04 ActionBar`（≤ 3 按钮、动词词表、内建 `default → loading → locked` 防幽灵状态机）、`M05 SupersededBanner`（撤彩改灰 + AA `textReceded` + 唯一 `[查看 vN]`）与 `M06 RenderMediaCard`（静态图预设 `aspect-ratio` 无中心遮罩）固化为不可被 props 破坏的标准分子。
+  - **声明式有限插槽与媒体稳定性（`COMP-006`、`COMP-007`）**：`O01 MomentCard` 与 `T01`–`T06` 模板采用固定命名插槽（如 `location` / `header` / `body` / `footer`）替代无限布尔 props 膨胀，严禁卡片内再嵌套卡片；`A07 MediaFrame` / `M06` / `A08 SkeletonBlock` 强制声明 `aspect-ratio` 守住 CLS ≤ 0.1。
+  - **真实极端数据压测与三次复用准入（`COMP-008`、`COMP-009`）**：建立 6 组 Pages/Cards 级极端实例验收门禁（280px 窄卡 + 百万金额 + 24 字混排、三档预填混合、v4 替代 v3、4G 3D 降级、现场/电视物理极端、68 列 `NO_COLOR` 管道）；规定新组件跨场景/跨端复用 ≥ 2 次方可升格共享库。本轮复用既有 4 份 `tokens/*.json`，未新增令牌文件。
+- **变更文件**：`docs/ux-spec/10-components.md`（新增，`A01`–`A10` / `M01`–`M10` / `O01`–`O08` / `T01`–`T06`、`COMP-001`~`009`）、`skills/workbench-ux/SKILL.md`（v0.12.0：新增 Component system 小节、9 条规则、Never do、4 条自检、更新 Source）、`docs/ux-spec/ROADMAP.md`（勾选 R12）、`docs/ux-spec/ITERATION_LOG.md`
+- **待议问题（需要人类输入）**
+  1. **前端组件库技术栈基座**：`10-components.md` 定义了框架无关的五级组件与令牌契约。自有页面（Web / 飞书网页应用 / 微信小程序）落地时，你们倾向于基于一套跨端框架（如 Taro / UniApp）统一实现，还是 Web（React/Tailwind）与微信小程序原生分开实现、仅通过 `tokens/*.json` + `Abstract Card IR` 保持同源？
+  2. **组件文档与 Storybook 验收**：是否同意把 §6.2 的 6 组极端数据压测用例（280px 窄卡、超大金额、旧版退让、`mode.onsite` 等）直接固化为组件库 Storybook / 视觉回归测试的必跑 Fixture？
+- **交接给 R13（交互设计师 · Alan Cooper 视角 · Phase 4 交互与事件 `11-events-states.md`）**：Phase 3（框体 `08-`、渠道 `09-`、组件 `10-`）已全部收官。请承接 `M04 ActionBar` / `A01 ActionButton` 的 `default → loading → locked/disabled` 状态机与 `IA-005` 16 状态字典，在 `11-events-states.md` 中完整定义：① 端到端事件响应模型与状态机转换表（即时反馈 ≤ 1s、2–10s 原地更新、> 10s 异步释放、幂等锁与重试）；② 可逆撤销（≥ 10s Undo，`PRIN-003`）与高危操作回滚策略；③ 吸收 HUMAN FEEDBACK #2：感知反馈、可中断（`Ctrl+C` 干净退出与状态恢复）、回滚、`dry-run` / 预览、后台异步通知。
+
+---
+
 ## R11 · 2026-12-10 19:51 PST · 渠道平台专家 · 飞书 JSON 2.0、WhatsApp Interactive/Flows、企业微信模板卡片与微信小程序能力边界与映射
 
 > "好的渠道适配不是把四个平台强行捏成同一张皮，而是守住同一颗心脏——相同的四时刻、相同的状态词、相同的任务编号——同时把每个宿主的原生机制用到极致、把每一条平台硬限制提前关进笼子。渠道可以降级，承诺绝不降级。"
