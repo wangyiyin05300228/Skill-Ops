@@ -211,7 +211,7 @@ WhatsApp Cloud API **不支持编辑或撤回已发送的业务交互消息**，
 ## 8. 规范规则（CHANNEL-001 ~ CHANNEL-010）
 
 ### `CHANNEL-001` · 统一抽象卡片模型（Abstract Card IR）与单源编译 — **MUST**
-- **规则**：所有业务流程（报销、空间设计及后续场景）必须只产出渠道无关的抽象卡片 IR（含 `task_id`、`version`、`moment`、`tone`、`location_line`、`title`、`kpi`、`facts[]`、`media`、`actions[≤3]`、`confirm`、`deep_link`），由各渠道适配器编译为宿主原生载荷；禁止业务逻辑直接拼接平台专属 JSON 或在单一渠道私有新增动作语义。
+- **规则**：所有业务流程（报销、空间设计及后续场景）必须只产出渠道无关的抽象卡片 IR（含 `task_id`、`version`、`moment`、`tone`、`location_line`、`title`、`kpi`、`facts[]`、`media`、`actions[≤3]`、`confirm`、`deep_link`），由各渠道适配器编译为宿主原生载荷；禁止业务逻辑直接拼接平台专属 JSON 或在单一渠道私有新增动作语义。严禁用拼接 PNG 图片伪造原生卡片，或在支持 Reply Buttons 时退化为「回复 1/2」纯文本菜单（原 `CHANNEL-010`）。
 - **理由**：在工程架构上锁死 `PRIN-005`（跨端同语义）与 `SCOPE-003`（按最受限渠道设计），新增渠道只需写一套适配器而不改业务规则。
 - **反例**：报销服务里直接 `if (channel === 'feishu')` 拼出 5 个按钮和多级折叠面板，扩展到 WhatsApp 时被迫重写审批流。
 - **适用**：全渠道（飞书 / WhatsApp / 企业微信 / 微信小程序）；全终端。
@@ -224,12 +224,12 @@ WhatsApp Cloud API **不支持编辑或撤回已发送的业务交互消息**，
 
 ### `CHANNEL-003` · 飞书 3 秒回调纪律与延迟更新 — **MUST**
 - **规则**：处理飞书 `card.action.trigger` 回调必须在 **3 秒内** 返回 HTTP 200（不可自定义超时）：先执行 `(task_id, version, action)` 幂等锁，能在 2 秒内完成的同步返回 `toast` + 锁定态新卡片；超过 2 秒的异步任务必须先在 3 秒内返回回执并锁定按钮，再通过回调 `token`（30 分钟有效、最多 2 次）延迟更新或调用 `PATCH /open-apis/im/v1/messages/:message_id` / CardKit 接口原地刷新。
-- **理由**：飞书回调超 3 秒必抛客户端错误，诱发用户反复点击造成重复审批或困惑（`MENTAL-005`、`MENTAL-007`）。
+- **理由**：飞书回调超 3 秒必抛客户端错误，诱发用户反复点击造成重复审批或困惑（`EVENT-002`、`EVENT-002`）。
 - **反例**：在回调线程里同步等待 ERP 财务系统 8 秒响应，导致飞书报错「请求超时」，经理以为没批又连点 3 次。
 - **适用**：飞书（手机 / PC / 平板）。
 
 ### `CHANNEL-004` · WhatsApp 交互消息边界与 24 小时窗口 — **MUST**
-- **规则**：WhatsApp 24 小时客服窗口内优先使用 Reply Buttons（**≤ 3 按钮**、标签 **≤ 20 字符**且唯一、Body **≤ 1,024 字符**、Header 可放空间效果图）、List Message（≤ 10 项，规范模糊选择限 ≤ 3 项 + 查看全部）或 CTA URL（单外链，**不可与 Reply Buttons 混用**）；收到用户消息后 **≤ 1 秒**发已读回执 + `typing_indicator`；**窗口外主动触达必须使用预审 Utility 模板**（固定句式 + 变量，`SCOPE-010`）。
+- **规则**：WhatsApp 24 小时客服窗口内优先使用 Reply Buttons（**≤ 3 按钮**、标签 **≤ 20 字符**且唯一、Body **≤ 1,024 字符**、Header 可放空间效果图）、List Message（≤ 10 项，规范模糊选择限 ≤ 3 项 + 查看全部）或 CTA URL（单外链，**不可与 Reply Buttons 混用**）；收到用户消息后 **≤ 1 秒**发已读回执 + `typing_indicator`；**窗口外主动触达必须使用预审 Utility 模板**（固定句式 + 变量，`SCOPE-010`）。移动端多字段编辑/反馈优先 WhatsApp Flows，桌面/Web 端自动降级为 `Flows → Reply Buttons/List → 纯文本 + 签名 Web 深链`（原 `CHANNEL-006`）；窗外 Utility 模板须纯事务客观语气、禁首尾或相邻变量并中英成对预审（原 `CONTENT-007`）。
 - **理由**：Meta Cloud API 严格执行窗口与消息格式校验，违规直接拒发或触发账号封禁风险；秒级已读+输入态消除外部客户对「是否已读」的焦虑。
 - **反例**：超过 24 小时后仍尝试发送普通 Reply Buttons 审批卡导致全部投递失败；或在一条消息里试图同时塞入 Reply Buttons 和 URL 按钮。
 - **适用**：WhatsApp（手机 / PC）。
@@ -240,11 +240,9 @@ WhatsApp Cloud API **不支持编辑或撤回已发送的业务交互消息**，
 - **反例**：业主在 WhatsApp 上滑误点昨天的 v2 方案「确认方案」按钮，后端静默报错或覆盖了今天刚发的 v3 方案。
 - **适用**：WhatsApp（手机 / PC）。
 
-### `CHANNEL-006` · WhatsApp Flows 与桌面端三级降级链 — **MUST**
-- **规则**：WhatsApp 内需要多字段编辑或结构化反馈时，移动端优先使用 WhatsApp Flows；鉴于 WhatsApp Desktop / Web 及旧客户端对 Flows 支持不稳定，适配器必须实现自动三级降级：**Flows → Reply Buttons / List Message → 纯文本 + 预填 Web 深链**，三层保持同一时刻、动作词与任务编号（`SCOPE-009`）。
-- **理由**：保证 PC 端与老版本客户端用户绝不会看到「当前版本不支持此消息」的死胡同。
-- **反例**：经理在 WhatsApp Web 点「修改」弹出不支持提示，没有任何替代链接或回复引导。
-- **适用**：WhatsApp（手机 / Desktop / Web）。
+### `CHANNEL-006` · WhatsApp Flows 与桌面端三级降级链 — **Deprecated**（R23 终审）
+- **替代规则**：[`CHANNEL-004`](09-channel-adapters.md) + [`SCOPE-009`](01-scope-matrix.md)。
+- **废弃理由（R23 Steve Jobs）**：细粒度子规则合并：WhatsApp Flows 桌面端三级降级链已并入 `CHANNEL-004`（与 `SCOPE-009` 呼应）。
 
 ### `CHANNEL-007` · 企业微信模板卡片映射与 `response_code` 生命周期 — **MUST**
 - **规则**：按时刻映射企业微信 `template_card`（回执/进行/完成 → `text_notice`，空间效果图 → `news_notice`，决定 → `button_interaction` 且硬限 **≤ 3 按钮** + `replace_text`）；严格管理 `response_code`（**72 小时有效、仅可消费 1 次**）：用户点击回调时消费新下发的 `callback_code` 立即锁卡，发送接口返回的初始 `init_code` 留给外部撤回/替代使用；一旦 `response_code` 耗尽或超 72 小时，必须发送新卡片并在首行声明「旧提醒已失效 / 已由 vN 替代」，同时后端拦截旧卡迟到点击。
@@ -253,7 +251,7 @@ WhatsApp Cloud API **不支持编辑或撤回已发送的业务交互消息**，
 - **适用**：企业微信（手机 / PC / 平板）。
 
 ### `CHANNEL-008` · 微信小程序订阅铺路、胶囊避让与页面栈保护 — **MUST**
-- **规则**：个人微信小程序仅用于外部业主/客户，严禁承载内部员工报销；`wx.requestSubscribeMessage` 必须在用户主动点击事件中触发（首次看方案、提意见、确认方案时顺带请求），拒授或配额耗尽时自动提醒设计师在微信聊天转发小程序卡片（`JOURNEY-008`）；常规任务页采用「原生导航栏 + 顶部轻量回话条」，沉浸式 3D/渲染页使用自定义顶栏时必须调用 `wx.getMenuButtonBoundingClientRect()` 避让右上角胶囊（`LAYOUT-003`）；同层切换（版本/房间）必须使用 `wx.redirectTo` 守住 10 层页面栈上限（`IA-004`）。
+- **规则**：个人微信小程序仅用于外部业主/客户，严禁承载内部员工报销；`wx.requestSubscribeMessage` 必须在用户主动点击事件中触发（首次看方案、提意见、确认方案时顺带请求），拒授或配额耗尽时自动提醒设计师在微信聊天转发小程序卡片（`PRIVACY-001`）；常规任务页采用「原生导航栏 + 顶部轻量回话条」，沉浸式 3D/渲染页使用自定义顶栏时必须调用 `wx.getMenuButtonBoundingClientRect()` 避让右上角胶囊（`LAYOUT-003`）；同层切换（版本/房间）必须使用 `wx.redirectTo` 守住 10 层页面栈上限（`IA-004`）。
 - **理由**：一次性订阅 1 次授权仅发 1 条且禁非点击调用；原生导航栏规避机型适配风险；`redirectTo` 防止业主多切几个房间后页面栈溢出卡死。
 - **反例**：小程序 `onLoad` 强弹订阅被微信静默拦截；业主在客厅/卧室/厨房来回点 11 次后 `navigateTo` 彻底失效；顶栏按钮被右上角胶囊挡住一半。
 - **适用**：微信小程序（手机 / 平板）。
@@ -264,11 +262,9 @@ WhatsApp Cloud API **不支持编辑或撤回已发送的业务交互消息**，
 - **反例**：微信小程序里「回到对话」做成 `navigateBack`，业主从分享卡片冷启动点进去后直接退出了小程序；或在企微里语音播报「已为你置顶」但实际根本没有置顶。
 - **适用**：全渠道自有页面与跨端接力通知。
 
-### `CHANNEL-010` · 渠道能力越界与伪原生反模式红线 — **SHOULD**
-- **规则**：严禁在任何 IM 渠道把文字和按钮拼接成一张长图发送来冒充原生卡片；严禁在 WhatsApp 可使用 Reply Buttons 时退化为「回复 1 批准、回复 2 退回」的纯文本假按钮；严禁在飞书/企微卡片内塞入与本时刻无关的营销跳转链接或自定义 H5 弹窗替代原生 `confirm`。
-- **理由**：长图无法被读屏解析、无法复制任务编号、在暗色模式刺眼且 280px 窄屏字小如蚁；数字序号回复容易打错且破坏一键决定心智（`PRIN-004`、`VISION-002`）。
-- **反例**：为了跨平台「看起来一模一样」，后端用 Puppeteer 把报销单截成 PNG 发到飞书、企微和 WhatsApp，再配一句「请回复 1 同意」。
-- **适用**：全渠道（飞书 / WhatsApp / 企业微信 / 微信）。
+### `CHANNEL-010` · 渠道能力越界与伪原生反模式红线 — **Deprecated**（R23 终审）
+- **替代规则**：[`PRIN-004`](00-vision.md) + [`CHANNEL-001`](09-channel-adapters.md)。
+- **废弃理由（R23 Steve Jobs）**：跨章重复：禁拼图伪卡片、禁「回复 1/2」菜单及原生优先约束已并入 `CHANNEL-001` 与 `PRIN-004`。
 
 ---
 
@@ -301,3 +297,4 @@ WhatsApp Cloud API **不支持编辑或撤回已发送的业务交互消息**，
 | 轮次 | 日期 | 人格 | 变更摘要 |
 | --- | --- | --- | --- |
 | R11 | 2026-12-10 | 渠道平台专家 | 初版发布：定义抽象卡片 IR（`CHANNEL-001`），完整映射飞书 Card JSON 2.0 与 3 秒回调/延迟更新（`CHANNEL-002`~`003`）、WhatsApp Interactive/Flows/24h 窗口与不可原地更新防幽灵协议（`CHANNEL-004`~`006`）、企业微信模板卡片与 `response_code` 72h 一次性生命周期（`CHANNEL-007`）、微信小程序一次性订阅/胶囊避让/10 层页面栈保护（`CHANNEL-008`）、跨渠道「回到对话」与 L1–L3 接力实现（`CHANNEL-009`）及伪原生反模式红线（`CHANNEL-010`）。 |
+| R23 | 2026-12-10 | Steve Jobs | Steve Jobs R23 终审（砍掉 ≥20% 冗余规则）：标记 `CHANNEL-006`/`CHANNEL-010` 为 `Deprecated`（跨章去重与精简，零静默删除）；吸收合并关键细节至 `CHANNEL-001`/`CHANNEL-004`。 |

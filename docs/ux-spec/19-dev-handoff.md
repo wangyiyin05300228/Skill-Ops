@@ -226,20 +226,16 @@ export interface AbstractCardIR {
 - **反例**：工程师直接编辑生成后的 `dist/web/tokens.css` 调深按钮颜色，或在报销状态徽章里导入 `wiring.gb_50303.N`。
 - **适用**：全部前端构建流水线、小程序构建、IM 适配服务、CLI 与 3D 渲染包。
 
-### `DEV-003` · 严格 `AbstractCardIR` 边界与单向 Atomic 组合 — **MUST**
-- **规则**：业务后端与 Agent 运行时必须仅输出类型受控的 `AbstractCardIR`（`CHANNEL-001`），由各渠道适配器编译为原生载荷；前端/小程序组件库必须通过静态依赖规则强制执行 `Tokens → Atoms → Molecules → Organisms → Templates` 单向依赖，使用命名 Slot 组合并禁止 `MomentCard` 嵌套与布尔属性爆炸（承接 `COMP-001`/`006`）。
-- **理由**：把渠道差异锁死在适配层、把组件层级锁死在依赖检查里，才能保证新增审批卡片或空间方案卡片时五端同步上线且不破版。
-- **反例**：报销业务代码里写 `if (channel === 'feishu') { ... }` 拼接 200 行私有 JSON，或给 `MomentCard` 加 14 个 `show*` 布尔 prop。
-- **适用**：全部服务端业务模块、渠道适配层、Web 与微信小程序组件库。
+### `DEV-003` · 严格 `AbstractCardIR` 边界与单向 Atomic 组合 — **Deprecated**（R23 终审）
+- **替代规则**：[`CHANNEL-001`](09-channel-adapters.md) + [`COMP-001`](10-components.md)。
+- **废弃理由（R23 Steve Jobs）**：跨章重复：`AbstractCardIR` 边界、单向 Atomic 依赖与命名插槽防嵌套已由 `CHANNEL-001` 与 `COMP-001` 完整规定，正文保留 TypeScript 契约示例。
 
-### `DEV-004` · 代码与 PR 规则 ID 溯源约定 — **SHOULD**
-- **规则**：在实现核心 UX 护栏（如幂等锁、脱敏、焦点陷阱、退出码矩阵、CAD 单位校验）的源码注释、测试用例与 PR 描述中，应以统一格式 `UX-RULE: <RULE-ID>` 显式标注所遵循的规范规则 ID，并在涉及交互面的 PR 中附带 `23-review-rubric.md` §5 评审打分卡与 G1–G7 自检勾选。
-- **理由**：当半年后有人想「顺手优化」掉某个看似多余的 200ms 骨架延迟或 `--confirm` 校验时，一行规则 ID 注释能立刻告诉他背后的用户代价，同时让 AI Agent 代码审查精准定位依据。
-- **反例**：PR 里删掉了 `inputmode="decimal"` 和 `onBlur` 校验改为 `onChange` 实时爆红，评审人不知违背了 `INPUT-007`/`008` 而直接批准合并。
-- **适用**：全部业务与组件代码仓库、PR 模板与自动化 Code Review Agent。
+### `DEV-004` · 代码与 PR 规则 ID 溯源约定 — **Deprecated**（R23 终审）
+- **替代规则**：[`REVIEW-001`](23-review-rubric.md)。
+- **废弃理由（R23 Steve Jobs）**：仪式化流程规则：代码与 PR 标注 `// UX-RULE: <ID>` 保留为工程推荐实践，PR 附评审打分卡已归属 `REVIEW-001`/`007`。
 
 ### `DEV-005` · 6 组极端数据夹具视觉回归交付门禁 — **MUST**
-- **规则**：任何共享分子/组织/模板组件及渠道适配器在交付或升级前，必须在 Storybook 与自动化视觉回归中跑通 §4.2 定义的 6 组标准化极端数据夹具（`FIXTURE-01`~`06`：280px 窄卡巨额双语、三档预填冲突、旧版退让、4G/WebGL 降级、多物理与适老化模式、68 列 `NO_COLOR` 管道与读屏），严禁仅用「张三 · ¥12.00」理想数据截图验收（落地 `COMP-008`）。
+- **规则**：任何共享分子/组织/模板组件及渠道适配器在交付或升级前，必须在 Storybook 与自动化视觉回归中跑通 §4.2 定义的 6 组标准化极端数据夹具（`FIXTURE-01`~`06`：280px 窄卡巨额双语、三档预填冲突、旧版退让、4G/WebGL 降级、多物理与适老化模式、68 列 `NO_COLOR` 管道与读屏），严禁仅用「张三 · ¥12.00」理想数据截图验收（落地 `DEV-005`）。
 - **理由**：企业真实数据充满超长抬头、英文膨胀、金额冲突与弱网断流；把极端夹具固化为可复用测试资产，能以最低成本在合码前暴露 80% 以上的破版与降级缺陷 [5]。
 - **适用**：全部共享组件库、卡片适配器、空间页面与 CLI 渲染层。
 
@@ -280,3 +276,4 @@ export interface AbstractCardIR {
 | 日期 | 轮次 | 人格 | 变更内容 |
 | --- | --- | --- | --- |
 | 2026-12-10 | R22 | 设计系统工程师 | 初版：完成全部 6 份 `tokens/*.json` 的 W3C DTCG 规范化审计与修订（`wiring-color.json` `$sourceOfTruth` → `$extensions.com.workbench.ssot`；`motion.json` 清理 `<300ms` 残留注释；`typography.json` 与 `spacing.json` 补齐 `mode.elderly` 令牌），建立五端编译管线与布线域构建隔离、`AbstractCardIR` 代码契约与规则 ID 溯源约定、开发交付清单与 6 组极端数据夹具（`FIXTURE-01`~`06`）、全链路 `trace_id` × `task_id` 关联与脱敏诊断模式（`--debug`/`wb doctor`/`wb task trace`/`wb diagnose bundle`）及六类自动化 CI 门禁（`CI-01`~`06`），正式关闭 R18 `AUDIT-08` 并新增 `DEV-001`~`008`。 |
+| 2026-12-10 | R23 | Steve Jobs | Steve Jobs R23 终审（砍掉 ≥20% 冗余规则）：标记 `DEV-003`/`DEV-004` 为 `Deprecated`（跨章去重与精简，零静默删除）。 |
