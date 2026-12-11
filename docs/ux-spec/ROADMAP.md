@@ -24,7 +24,7 @@
 ## Phase 3 — 框体与组件
 
 - [x] R10 · **布局系统工程师** — 网格、间距、断点；各终端框体（手表/手机/平板/PC/大屏/车机/音箱无屏）；Web 信息层级与骨架屏；TUI 焦点、滚动边界、不刷屏（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `08-layout-frames.md` + `tokens/spacing.json`
-- [ ] R11 · **渠道平台专家** — 飞书消息卡片、WhatsApp Interactive/Flows、企业微信/小程序的能力边界与映射规则 → `09-channel-adapters.md`
+- [x] R11 · **渠道平台专家** — 飞书消息卡片、WhatsApp Interactive/Flows、企业微信/小程序的能力边界与映射规则 → `09-channel-adapters.md`
 - [ ] R12 · **Brad Frost（Atomic Design）** — 组件清单与层级：原子/分子/组织/模板 → `10-components.md`
 
 ## Phase 4 — 交互与事件

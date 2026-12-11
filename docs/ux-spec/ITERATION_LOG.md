@@ -4,6 +4,25 @@
 
 ---
 
+## R11 · 2026-12-10 19:51 PST · 渠道平台专家 · 飞书 JSON 2.0、WhatsApp Interactive/Flows、企业微信模板卡片与微信小程序能力边界与映射
+
+> "好的渠道适配不是把四个平台强行捏成同一张皮，而是守住同一颗心脏——相同的四时刻、相同的状态词、相同的任务编号——同时把每个宿主的原生机制用到极致、把每一条平台硬限制提前关进笼子。渠道可以降级，承诺绝不降级。"
+
+- **关键决策**
+  - **单源抽象卡片模型（Abstract Card IR，`CHANNEL-001`）**：业务层只输出渠道无关的 IR（`task_id`/`version`/`moment`/`tone`/`location_line`/`title`/`kpi`/`facts[]`/`media`/`actions[≤3]`/`confirm`/`deep_link`），由各渠道适配器编译为宿主原生载荷，从架构上锁死 `PRIN-005` 与 `SCOPE-003`。
+  - **飞书 Card JSON 2.0 边界与 3 秒回调铁律（`CHANNEL-002`、`CHANNEL-003`）**：强制声明 `"schema": "2.0"` 与 `update_multi: true`，守住 `≤ 30 KB` / `≤ 200` 组件 / 视觉嵌套 `≤ 2` 层，禁用 `x-small`（10px）；`card.action.trigger` 回调严格在 **3 秒硬超时内** 返回 HTTP 200（幂等校验 → ≤ 2s 同步返回 `toast` + 锁态卡；> 2s 先回执锁按钮，再走回调 `token` 30 分钟/2 次延迟更新或 `PATCH /im/v1/messages/:message_id`）。
+  - **WhatsApp 24 小时窗口、防幽灵协议与 Flows 三级降级（`CHANNEL-004`~`006`）**：24h 窗口内用 Reply Buttons（≤ 3 按钮 / ≤ 20 字符唯一，**不可与 CTA URL 混用**，外链需求用第 3 按钮触发秒级 `cta_url` 回复）或 List Message，收到消息 ≤ 1s 发已读 + `typing_indicator`；窗外仅用预审 Utility 模板。针对 WhatsApp **不支持原地编辑已发消息**的硬限制，制定防幽灵协议：按钮 `id` 编码 `task_id:version:action` + 后端幂等锁 + 新消息收口 + 重击旧按钮温和返回最新状态/链接。桌面端 Flows 不稳定时自动走 `Flows → Reply Buttons/List → 纯文本 + 预填 Web 深链`。
+  - **企业微信模板卡片与 `response_code` 72 小时一次性生命周期（`CHANNEL-007`）**：四时刻分别映射 `text_notice` / `news_notice` / `button_interaction`（≤ 3 按钮 + `replace_text`）；关键工程策略：用户点击回调时消费新下发的 `callback_code` 立即锁卡，将发送时返回的初始 `init_code` 留给外部撤回/替代使用；一旦 `response_code` 耗尽或超 **72 小时**，发新卡标明旧提醒已失效并由后端拦截旧卡迟到点击。无 Pin API → L3 降级为单条未读汇总卡 + 应用角标。
+  - **微信小程序订阅铺路、胶囊避让与页面栈保护（`CHANNEL-008`、`CHANNEL-009`）**：严限外部业主/客户（内部报销永不进）；`wx.requestSubscribeMessage` 仅在用户主动点击事件中触发（首次看方案/提意见/确认时），拒授或耗尽自动提醒设计师聊天转发卡片。回应 R10 待议 1：常规任务页采用**原生导航栏 + 40px 轻量回话条**，沉浸式 3D/渲染页用自定义顶栏时必须调 `wx.getMenuButtonBoundingClientRect()` 避让胶囊；同层切换强制 `wx.redirectTo` 守住 10 层页面栈；明确四渠道一键「回到对话」原生协议（飞书 AppLink `bot/open`、WhatsApp Flow/`wa.me`、企微会话回跳、小程序 `wx.openCustomerServiceChat` / `button[open-type=contact]`）。
+  - **伪原生红线（`CHANNEL-010`）**：禁止拼长图冒充原生卡片、禁止在支持 Reply Buttons 时退化为「回复 1/2」假按钮。本轮无新增视觉令牌，未修改 `tokens/*.json`。
+- **变更文件**：`docs/ux-spec/09-channel-adapters.md`（新增，`CHANNEL-001`~`010`）、`skills/workbench-ux/SKILL.md`（v0.11.0：新增 Channel adapters 小节、10 条规则、Never do、4 条自检、更新 Source）、`docs/ux-spec/ROADMAP.md`（勾选 R11）、`docs/ux-spec/ITERATION_LOG.md`
+- **待议问题（需要人类输入）**
+  1. **微信小程序「回到对话」承接载体**：本轮给出了 `wx.openCustomerServiceChat`（需绑定企业微信客服，体验最接近 1:1 助理对话）与 `<button open-type="contact">`（小程序原生客服会话）两条原生路径。你们在微信生态面向业主是否已有企业微信客服账号，还是先用小程序原生客服？
+  2. **WhatsApp Utility 模板预审清单**：WhatsApp 24h 窗口外推送必须提前经 Meta 审核 Utility 模板（报销审批、到账回执、方案出图、竣工对照等）。是否确认在 W2 启动前由产品统一冻结中/英双语模板文案并提交审核？
+- **交接给 R12（Brad Frost · Atomic Design · `10-components.md`）**：布局模数（`08-`）与四渠道原生映射（`09-`）均已就位。请以 `Abstract Card IR`（`CHANNEL-001`）与现有 `tokens/*.json` 为输入，构建原子 → 分子 → 组织 → 模板四级组件清单：① 明确每个组件在自有页面（Web/小程序/飞书网页应用）与 IM 原生卡片（飞书 JSON 2.0 / 企微 / WhatsApp）中的对应形态，避免造出无法映射到最受限渠道的组件；② 把「定位行」「三档预填字段（事实/推断/存疑）」「5 语气徽标」「≤ 3 动作栏」「旧卡退让横幅」「静态效果图容器」沉淀为可复用的标准分子/组织组件。
+
+---
+
 ## R10 · 2026-12-10 19:45 PST · 布局系统工程师 · 网格、间距、断点、多终端框体、Web 骨架屏与 TUI 布局纪律
 
 > "布局不是把元素塞进方格的苦力活，而是用数学比例替用户省去寻找的力气。好框体像一副合脚的建筑模数——在 40mm 的手表上克制，在 27 寸的 CAD 屏上舒展，在 80 列的终端里不越界、不刷屏。"
