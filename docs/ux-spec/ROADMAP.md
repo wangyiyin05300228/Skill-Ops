@@ -8,7 +8,7 @@
 - [x] R01 · **Steve Jobs** — 产品愿景、"一句话说清 Workbench 是什么"、5 条以内的核心设计原则、说"不"的清单 → `00-vision.md`
 - [x] R02 · **Steve Jobs** — 终端 × 渠道 × 模态矩阵；界定首发场景，砍掉非核心 → `01-scope-matrix.md`
 - [x] R03 · **Don Norman** — 心智模型、可供性、反馈与映射；用户画像（员工/管理者/客户/家庭成员） → `02-personas-mental-models.md`
-- [ ] H01 · **Steve Jobs**（处理人类反馈）— 将「空间设计与渲染（CAD 关联 + 布线 / 电器安装外观渲染）」作为第二条英雄旅程纳入 `01-scope-matrix.md`：重新评估电视 / 家庭带屏、视频、CAD 文件等格子，给出首发 / 后续 / 永不；界定「卡片 vs 页面」分工；在 `02-personas-mental-models.md` 补充业主、设计师 / 电气工程师、施工安装人员三类画像（附录形式）；处理完后把 ITERATION_LOG 中对应的 HUMAN FEEDBACK 状态改为「已处理」
+- [x] H01 · **Steve Jobs**（处理人类反馈）— 将「空间设计与渲染（CAD 关联 + 布线 / 电器安装外观渲染）」作为第二条英雄旅程纳入 `01-scope-matrix.md`：重新评估电视 / 家庭带屏、视频、CAD 文件等格子，给出首发 / 后续 / 永不；界定「卡片 vs 页面」分工；在 `02-personas-mental-models.md` 补充业主、设计师 / 电气工程师、施工安装人员三类画像（附录形式）；处理完后把 ITERATION_LOG 中对应的 HUMAN FEEDBACK 状态改为「已处理」
 - [ ] R04 · **服务设计师（Marc Stickdorn 视角）** — 端到端用户旅程地图：发现 → 发起 → 委托 Agent → 等待 → 确认 → 交付 → 追溯（报销 + 空间设计两条英雄旅程） → `03-user-journeys.md`
 - [ ] R05 · **信息架构师（Peter Morville 视角）** — 信息架构、导航、对象模型（任务/文件/会话/审批） → `04-information-architecture.md`
 
