@@ -4,6 +4,24 @@
 
 ---
 
+## R22 · 2026-12-10 21:19 PST · 设计系统工程师 · Tokens 规范化、开发交付清单、可观测性与 CI 门禁
+
+> "停留在文档里的设计规范只是一厢情愿；只有编译成单一数据源的 Tokens、写进类型契约的组件接口、跑在 CI 里的自动门禁，以及出故障时 30 秒就能顺着 `trace_id` 定位的诊断工具，才算真正交付给了工程团队。好设计系统不是给开发者增加官僚流程，而是让做对的事情成为阻力最小的路径，把重复核对交给机器，把人的精力留给真正的产品问题。"
+
+- **关键决策**
+  - **全量 `tokens/*.json` W3C DTCG 审计与规范化（`DEV-001`）**：自动化核验全部 6 份令牌 JSON 合法性、WCAG 2.2 AA 文本/UI 对比度与跨文件 SSOT 一致性（`color.json#wiring` === `wiring-color.json`、`motion.json#timing` === `spacing.json#loading` 均 0 偏差）；执行 4 处精细规范化——将 `wiring-color.json` 非标准顶层 `$sourceOfTruth` 迁入标准 `$extensions.com.workbench.ssot`、修正 `motion.json#timing.skeletonDelay` 残留旧注释 `(<300ms)` → `(<200ms)`、在 `typography.json` 与 `spacing.json` 补齐对齐 R19 `A11Y-007` 的 `mode.elderly` 令牌。
+  - **五端令牌自动编译管线与布线域构建隔离（`DEV-002`）**：确立 Style Dictionary v4 单源编译至 Web CSS Vars (`--wb-*`)/Tailwind、微信小程序 WXSS（保持逻辑 `px` 防大屏失真 + `fontSizeSetting ≥ 20` 关怀模式）、飞书 Card JSON 2.0 枚举（硬禁 `x-small`）、CLI ANSI 16 色/`NO_COLOR` 及独立子包 `@workbench/tokens-spatial`（Three.js PBR/ACES），禁止手改生成产物与在通用 UI 中引入 `wiring.*`。
+  - **`AbstractCardIR` 代码契约、Atomic 单向边界、规则溯源与 6 组极端夹具（`DEV-003`~`005`）**：固化 `AbstractCardIR` TypeScript 类型契约（含隐式 `correlation.traceId`）、ESLint 强制 `Tokens → A → M → O → T` 单向依赖与命名 Slot（禁嵌套 `MomentCard` 与布尔属性爆炸）、源码/PR 标注 `// UX-RULE: <ID>`；将 `COMP-008` 落地为 Storybook/Playwright 6 组标准化极端数据夹具（`FIXTURE-01`~`06`）与 6 项交付核对清单。
+  - **全链路 `trace_id` × `task_id` 关联与脱敏诊断工具链（`DEV-006`、`DEV-007`，正式关闭 R18 `AUDIT-08`）**：基于 W3C `traceparent` 与 OpenTelemetry 贯通 IM/Web/Agent/渲染/CLI 结构化 JSON 日志；严守业务面零 `trace_id`/错误码红线（`MENTAL-015`）；定义 `--debug`（仅 `stderr`）、`wb doctor`（`--json`、零明文 Token、附修复命令）、`wb task trace <ID>` 与 `wb diagnose bundle <ID>`，全部强制经过 `P3`/`P2` Redactor（`PRIVACY-005`）。
+  - **六类自动化 CI 阻断门禁（`DEV-008`，落地 `REVIEW-004`）**：定义 `CI-01`（Token DTCG/SSOT/布线隔离）、`CI-02`（WCAG AA + `axe-core`）、`CI-03`（禁用黑话/Emoji/词表/WhatsApp 长度/ICU 键）、`CI-04`（`FIXTURE-01`~`06` 视觉回归 + `CLS ≤ 0.1`）、`CI-05`（CLI 退出码/`stdout`/Schema/脱敏）与 `CI-06`（`SKILL.md` 结构与废弃引用校验）。
+- **变更文件**：`docs/ux-spec/19-dev-handoff.md`（新增，`DEV-001`~`008`）、`tokens/wiring-color.json`（`$sourceOfTruth` → `$extensions.com.workbench.ssot`）、`tokens/motion.json`（修正 `skeletonDelay` 注释 `<200ms`）、`tokens/typography.json` & `tokens/spacing.json`（新增 `mode.elderly` 令牌）、`skills/workbench-ux/SKILL.md`（v0.22.0：新增 Dev handoff/tokens/observability 小节、`DEV-001`~`008`、Never do、2 条 Self-check 与 Source）、`docs/ux-spec/ROADMAP.md`（勾选 R22）、`docs/ux-spec/ITERATION_LOG.md`
+- **待议问题（需要人类输入）**
+  1. **仓库内直接落地可执行 CI 校验脚本**：本轮在 `19-dev-handoff.md` 定义了 `CI-01`~`06` 门禁规范（呼应 R18 待议问题 2）。是否希望在 R24 `SKILL.md v1.0.0` 发布时，顺带在仓库根目录补一个零外部依赖的 `scripts/validate-spec.mjs`（或 Python 脚本）+ `.github/workflows/ux-spec-ci.yml`，自动校验 `tokens/*.json` 与 `SKILL.md` 结构？
+  2. **异常兜底的「可复制反馈码」形态**：`DEV-006` 严禁在业务卡片/页面直接露出 `trace_id`（守住 `MENTAL-015`）。在极少数后台故障需员工/业主联系客服排障时，是否仅让用户报 `task_id`（尾号 4 位即可反查全部 `trace_id`），还是在「查看详情」页最底部保留一个不显眼的「复制诊断编号」按钮？
+- **交接给 R23（Steve Jobs · 终审："这够简单吗？"，砍掉 20% 规则 · 修订全部章节）**：至此 `00-`~`23-` 全部 24 章规范与 6 份 `tokens/*.json` 已 100% 齐备，R18 `AUDIT-01`~`08`/`10` 已全部关闭，只剩最后一项 `AUDIT-09`（规范自身膨胀至 200+ 条规则、`SKILL.md` 达 ~190 KB）。请进入 **R23 终审大剪刀**：① 以「这够简单吗？」的残酷标准审视全部 24 章，重点合并/废弃跨章重复表述（如 `0.1s/1s/10s`、`--dry-run`/`--confirm`、TUI 边界、多处重复的去敏/兜底条款），砍掉约 20% 冗余规则（遵循 `PROTOCOL.md`：标 `Deprecated` 给替代并记变更记录，绝不静默删除）；② 顺手清扫 `03-`/`04-` 历史表格中残留的早期 `JOURNEY-002`/`003`/`009`/`010` 引用（R18 `AUDIT-02` 遗留项）；③ 为 R24 编译精炼、高密度、Agent 一读就懂的 `SKILL.md v1.0.0` 扫清一切冗余！
+
+---
+
 ## R21 · 2026-12-10 21:13 PST · 隐私与信任设计师 · 权限申请、敏感数据分级、高危隔离、审计可见性与重认证零丢草稿
 
 > "信任不是隐私条款里两万字没人看的小字，而是用户在每一次拍照、授权、审批和敲下回车时，能真切感受到的安全边界——系统只拿此刻必须的数据，敏感信息绝不越过屏幕和角色的边界，高危动作永远有冷静的刹车，且每一次查看与变更都留下一笔谁也抹不掉的明白账。"

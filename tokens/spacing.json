@@ -97,6 +97,13 @@
       "$description": "Shared 16:9 conference display for de-identified spatial review (SCOPE-005, SCOPE-013).",
       "safeMargin": { "$type": "dimension", "$value": "48px" },
       "canvasMinSharePercent": { "$type": "number", "$value": 80 }
+    },
+    "elderly": {
+      "$description": "Elder-friendly care mode touch targets and spacing aligned with R19 A11Y-007 (WCAG 2.2 SC 2.5.8 & MIIT accessibility spec). Key aligns with typography.json mode.elderly.",
+      "touchTargetMin": { "$type": "dimension", "$value": "48px" },
+      "primaryButtonHeight": { "$type": "dimension", "$value": "54px" },
+      "actionGap": { "$type": "dimension", "$value": "12px" },
+      "autoDismissEnabled": { "$type": "boolean", "$value": false, "$description": "Disables auto-dismissing timers such as Undo countdowns (WCAG 2.2 SC 2.2.1)" }
     }
   },
   "loading": {

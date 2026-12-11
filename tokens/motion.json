@@ -67,7 +67,7 @@
     "skeletonDelay": {
       "$type": "duration",
       "$value": "200ms",
-      "$description": "Grace delay before showing A08 SkeletonBlock to prevent flicker on fast (<300ms) loads (LAYOUT-007, spacing.json loading.skeletonDelayMs)."
+      "$description": "Grace delay before showing A08 SkeletonBlock to prevent flicker on fast (<200ms) loads (LAYOUT-007, spacing.json loading.skeletonDelayMs)."
     },
     "asyncValidationDebounce": {
       "$type": "duration",

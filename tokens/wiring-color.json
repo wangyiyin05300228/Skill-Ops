@@ -1,9 +1,11 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "$description": "Workbench UX 3D wiring, conduit, X-ray cutaway, lighting and rendering visualization tokens (R17b). Extends the isolated wiring.* domain palette in tokens/color.json (R07) for 3D real-time and cloud architectural visualization.",
-  "$sourceOfTruth": {
-    "basePalette": "tokens/color.json#wiring",
-    "policy": "Base 2D/CAD conductor and strong/weak system hex colors are owned by tokens/color.json (wiring.gb_50303, wiring.iec_60445, wiring.system). This file mirrors those exact values for 3D shader/material binding and extends them with PBR metallic-roughness, emissive, X-ray cutaway opacity, circuit-trace highlighting, lighting presets, and render quality profiles. Never diverge base hex values from tokens/color.json, and NEVER use any token in this file for general UI chrome, buttons, or status badges (COLOR-007)."
+  "$extensions": {
+    "com.workbench.ssot": {
+      "basePalette": "tokens/color.json#wiring",
+      "policy": "Base 2D/CAD conductor and strong/weak system hex colors are owned by tokens/color.json (wiring.gb_50303, wiring.iec_60445, wiring.system). This file mirrors those exact values for 3D shader/material binding and extends them with PBR metallic-roughness, emissive, X-ray cutaway opacity, circuit-trace highlighting, lighting presets, and render quality profiles. Never diverge base hex values from tokens/color.json, and NEVER use any token in this file for general UI chrome, buttons, or status badges (COLOR-007)."
+    }
   },
   "conductor3d": {
     "$description": "3D PBR & emissive extensions for conductors. Base hex values stay strictly synced with tokens/color.json wiring.gb_50303 and wiring.iec_60445. Never mix standards in the same scene.",

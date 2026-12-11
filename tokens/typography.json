@@ -187,6 +187,25 @@
         "lineHeight": { "$type": "dimension", "$value": "28px" },
         "fontWeight": { "$type": "fontWeight", "$value": 600 }
       }
+    },
+    "elderly": {
+      "$description": "Elder-friendly care mode typography aligned with R19 A11Y-007 and WeChat fontSizeSetting >= 20.",
+      "minSize": { "$type": "dimension", "$value": "16px" },
+      "body": {
+        "fontSize": { "$type": "dimension", "$value": "18px" },
+        "lineHeight": { "$type": "dimension", "$value": "29px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 400 }
+      },
+      "title": {
+        "fontSize": { "$type": "dimension", "$value": "24px" },
+        "lineHeight": { "$type": "dimension", "$value": "34px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 600 }
+      },
+      "kpi": {
+        "fontSize": { "$type": "dimension", "$value": "32px" },
+        "lineHeight": { "$type": "dimension", "$value": "40px" },
+        "fontWeight": { "$type": "fontWeight", "$value": 600 }
+      }
     }
   },
   "icon": {
