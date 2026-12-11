@@ -1,0 +1,294 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Workbench UX color tokens (R07 Josef Albers). Covers neutral scale, S0/S1/S2 light & dark surfaces, host-coexisting brand indigo, 5 visual tones (bound to tokens/surface.json visualTone and Feishu header templates), on-site high-contrast & TV darkroom modes, and isolated electrical wiring palette (GB 50303-2015 default + IEC 60445:2021 profile). All text pairs verified >= 4.5:1 (WCAG 2.2 AA); graphical/wiring pairs >= 3:1.",
+  "primitive": {
+    "neutral": {
+      "0": { "$type": "color", "$value": "#FFFFFF" },
+      "50": { "$type": "color", "$value": "#F4F6F8" },
+      "100": { "$type": "color", "$value": "#E8ECF1" },
+      "200": { "$type": "color", "$value": "#D0D7E0" },
+      "300": { "$type": "color", "$value": "#B0B8C5" },
+      "400": { "$type": "color", "$value": "#8B96A8" },
+      "500": { "$type": "color", "$value": "#626E7E" },
+      "600": { "$type": "color", "$value": "#4B5563" },
+      "700": { "$type": "color", "$value": "#272D38" },
+      "800": { "$type": "color", "$value": "#181C23" },
+      "900": { "$type": "color", "$value": "#14181F" },
+      "950": { "$type": "color", "$value": "#101318" }
+    },
+    "indigo": {
+      "50": { "$type": "color", "$value": "#EEF3FA" },
+      "200": { "$type": "color", "$value": "#C2D4EE" },
+      "400": { "$type": "color", "$value": "#7AA7E8" },
+      "600": { "$type": "color", "$value": "#2B4C7E" },
+      "700": { "$type": "color", "$value": "#1F3A63" },
+      "800": { "$type": "color", "$value": "#172C4D" },
+      "950": { "$type": "color", "$value": "#1B283D" }
+    }
+  },
+  "brand": {
+    "$description": "Deep Slate-Indigo chosen to coexist with Feishu electric blue (#3370FF), WeChat green (#07C160), and WhatsApp green (#25D366/#00A884) without colliding with host chrome, positive green, or wiring neutral light-blue.",
+    "light": {
+      "primary": { "$type": "color", "$value": "#2B4C7E", "$description": "Primary CTA and focus ring on owned pages (8.61:1 vs white)" },
+      "hover": { "$type": "color", "$value": "#1F3A63" },
+      "active": { "$type": "color", "$value": "#172C4D" },
+      "onPrimary": { "$type": "color", "$value": "#FFFFFF" },
+      "subtleBg": { "$type": "color", "$value": "#EEF3FA" },
+      "subtleBorder": { "$type": "color", "$value": "#C2D4EE" }
+    },
+    "dark": {
+      "primary": { "$type": "color", "$value": "#7AA7E8", "$description": "Desaturated mist-indigo for dark surfaces (6.93:1 vs S1, 7.60:1 vs onPrimary)" },
+      "hover": { "$type": "color", "$value": "#92B9EE" },
+      "active": { "$type": "color", "$value": "#6294DF" },
+      "onPrimary": { "$type": "color", "$value": "#0B1220" },
+      "subtleBg": { "$type": "color", "$value": "#1B283D" },
+      "subtleBorder": { "$type": "color", "$value": "#2E456B" }
+    }
+  },
+  "surface": {
+    "$description": "Concrete light/dark surface and text tokens bound to S0/S1/S2 in tokens/surface.json. Dark mode strictly steps luminance S0 < S1 < S2 without pure #000000.",
+    "light": {
+      "s0_canvas": { "$type": "color", "$value": "#F4F6F8" },
+      "s1_surface": { "$type": "color", "$value": "#FFFFFF" },
+      "s2_overlay": { "$type": "color", "$value": "#FFFFFF" },
+      "scrim": { "$type": "color", "$value": "rgba(16, 19, 24, 0.36)" },
+      "borderSubtle": { "$type": "color", "$value": "#E2E6EC" },
+      "borderDefault": { "$type": "color", "$value": "#D0D7E0" },
+      "divider": { "$type": "color", "$value": "#E8ECF1" },
+      "textPrimary": { "$type": "color", "$value": "#14181F", "$description": "17.79:1 on S1" },
+      "textSecondary": { "$type": "color", "$value": "#4B5563", "$description": "7.56:1 on S1" },
+      "textTertiary": { "$type": "color", "$value": "#626E7E", "$description": "5.18:1 on S1, 4.79:1 on S0; safe for location lines & breadcrumbs" },
+      "textReceded": { "$type": "color", "$value": "#5D6878", "$description": "5.65:1 on S1; superseded card body remains legible (VIS-007)" },
+      "textDisabled": { "$type": "color", "$value": "#94A0B0" }
+    },
+    "dark": {
+      "s0_canvas": { "$type": "color", "$value": "#101318", "$description": "Deep charcoal-slate canvas (never pure #000000)" },
+      "s1_surface": { "$type": "color", "$value": "#181C23", "$description": "Elevated content surface (luminance > S0)" },
+      "s2_overlay": { "$type": "color", "$value": "#222832", "$description": "Floating overlay surface (luminance > S1)" },
+      "scrim": { "$type": "color", "$value": "rgba(0, 0, 0, 0.64)" },
+      "borderSubtle": { "$type": "color", "$value": "#272D38" },
+      "borderDefault": { "$type": "color", "$value": "#353D4B" },
+      "divider": { "$type": "color", "$value": "#242A34" },
+      "textPrimary": { "$type": "color", "$value": "#EEF1F6", "$description": "15.09:1 on S1 (avoids pure-white halation)" },
+      "textSecondary": { "$type": "color", "$value": "#B0B8C5", "$description": "8.55:1 on S1" },
+      "textTertiary": { "$type": "color", "$value": "#8B96A8", "$description": "5.72:1 on S1, 6.23:1 on S0" },
+      "textReceded": { "$type": "color", "$value": "#8893A5", "$description": "5.50:1 on S1" },
+      "textDisabled": { "$type": "color", "$value": "#5C6575" }
+    }
+  },
+  "tone": {
+    "$description": "Concrete colors for the 5 visual tones defined in tokens/surface.json (VIS-006), plus Feishu Card JSON 2.0 header template mappings.",
+    "action": {
+      "$description": "Actor Decide: awaiting_confirmation, awaiting_approval, returned (with warning micro-tag).",
+      "feishuHeaderTemplate": { "$type": "string", "$value": "indigo" },
+      "light": {
+        "fg": { "$type": "color", "$value": "#2B4C7E" },
+        "bg": { "$type": "color", "$value": "#EEF3FA" },
+        "border": { "$type": "color", "$value": "#C2D4EE" },
+        "dot": { "$type": "color", "$value": "#2B4C7E" }
+      },
+      "dark": {
+        "fg": { "$type": "color", "$value": "#8CB4EE" },
+        "bg": { "$type": "color", "$value": "#1B283D" },
+        "border": { "$type": "color", "$value": "#2E456B" },
+        "dot": { "$type": "color", "$value": "#7AA7E8" }
+      }
+    },
+    "progress": {
+      "$description": "Calm in-progress: received, working, approved, paying, changes_requested, confirmed, site_issue (others), awaiting_* (non-actor).",
+      "feishuHeaderTemplate": { "$type": "string", "$value": "wathet" },
+      "light": {
+        "fg": { "$type": "color", "$value": "#335875" },
+        "bg": { "$type": "color", "$value": "#EEF4F8" },
+        "border": { "$type": "color", "$value": "#CEDDE8" },
+        "dot": { "$type": "color", "$value": "#4A789C" }
+      },
+      "dark": {
+        "fg": { "$type": "color", "$value": "#8EB8D6" },
+        "bg": { "$type": "color", "$value": "#19242E" },
+        "border": { "$type": "color", "$value": "#2B3E4F" },
+        "dot": { "$type": "color", "$value": "#79A9CC" }
+      }
+    },
+    "positive": {
+      "$description": "Settled success: paid, built. Pine-green hue intentionally darker/cooler than WeChat #07C160 and WhatsApp #25D366.",
+      "feishuHeaderTemplate": { "$type": "string", "$value": "green" },
+      "light": {
+        "fg": { "$type": "color", "$value": "#186646" },
+        "bg": { "$type": "color", "$value": "#EBF7F1" },
+        "border": { "$type": "color", "$value": "#B8DFCD" },
+        "dot": { "$type": "color", "$value": "#1E8259" }
+      },
+      "dark": {
+        "fg": { "$type": "color", "$value": "#5EC99B" },
+        "bg": { "$type": "color", "$value": "#142920" },
+        "border": { "$type": "color", "$value": "#234B3A" },
+        "dot": { "$type": "color", "$value": "#4BB88A" }
+      }
+    },
+    "caution": {
+      "$description": "Exception or termination family with 3 sub-levels: warning (uncertain fields, policy alert, returned cue), danger (failed, actor site_issue, destructive confirm), terminated (withdrawn, voided).",
+      "warning": {
+        "feishuHeaderTemplate": { "$type": "string", "$value": "orange" },
+        "light": {
+          "fg": { "$type": "color", "$value": "#8A4D00" },
+          "bg": { "$type": "color", "$value": "#FEF5E6" },
+          "border": { "$type": "color", "$value": "#F2D29B" },
+          "dot": { "$type": "color", "$value": "#C97500" }
+        },
+        "dark": {
+          "fg": { "$type": "color", "$value": "#F2B65C" },
+          "bg": { "$type": "color", "$value": "#2D2111" },
+          "border": { "$type": "color", "$value": "#59411D" },
+          "dot": { "$type": "color", "$value": "#E5A445" }
+        }
+      },
+      "danger": {
+        "feishuHeaderTemplate": { "$type": "string", "$value": "red" },
+        "light": {
+          "fg": { "$type": "color", "$value": "#B4232C" },
+          "bg": { "$type": "color", "$value": "#FDF0F1" },
+          "border": { "$type": "color", "$value": "#F0C2C5" },
+          "dot": { "$type": "color", "$value": "#CF2E38" }
+        },
+        "dark": {
+          "fg": { "$type": "color", "$value": "#F5898E" },
+          "bg": { "$type": "color", "$value": "#30181B" },
+          "border": { "$type": "color", "$value": "#632D32" },
+          "dot": { "$type": "color", "$value": "#E86A70" }
+        }
+      },
+      "terminated": {
+        "feishuHeaderTemplate": { "$type": "string", "$value": "grey" },
+        "light": {
+          "fg": { "$type": "color", "$value": "#4B5563" },
+          "bg": { "$type": "color", "$value": "#F1F3F6" },
+          "border": { "$type": "color", "$value": "#D5DBE3" },
+          "dot": { "$type": "color", "$value": "#6B7280" }
+        },
+        "dark": {
+          "fg": { "$type": "color", "$value": "#ADB6C4" },
+          "bg": { "$type": "color", "$value": "#22262E" },
+          "border": { "$type": "color", "$value": "#3A414E" },
+          "dot": { "$type": "color", "$value": "#8B95A5" }
+        }
+      }
+    },
+    "receded": {
+      "$description": "Superseded version or card (IA-010, VIS-007). Always maps to neutral grey header in Feishu.",
+      "feishuHeaderTemplate": { "$type": "string", "$value": "grey" },
+      "light": {
+        "fg": { "$type": "color", "$value": "#5B6676" },
+        "bg": { "$type": "color", "$value": "#F4F6F8" },
+        "border": { "$type": "color", "$value": "#E2E6EC" },
+        "dot": { "$type": "color", "$value": "#8B96A8" }
+      },
+      "dark": {
+        "fg": { "$type": "color", "$value": "#8B96A8" },
+        "bg": { "$type": "color", "$value": "#161A20" },
+        "border": { "$type": "color", "$value": "#262C36" },
+        "dot": { "$type": "color", "$value": "#626E7E" }
+      }
+    }
+  },
+  "mode": {
+    "onsite": {
+      "$description": "High-contrast utilitarian palette for installers in harsh sunlight/dust (MENTAL-013, VIS-010).",
+      "bg": { "$type": "color", "$value": "#FFFFFF" },
+      "fg": { "$type": "color", "$value": "#000000" },
+      "fgSecondary": { "$type": "color", "$value": "#262C36" },
+      "border": { "$type": "color", "$value": "#14181F" },
+      "accent": { "$type": "color", "$value": "#172C4D" }
+    },
+    "tvDarkroom": {
+      "$description": "Neutral darkroom canvas for family co-viewing of spatial renders without color cast (SCOPE-013, VIS-009).",
+      "canvas": { "$type": "color", "$value": "#121417" },
+      "labelFg": { "$type": "color", "$value": "#E5E9F0" },
+      "labelBg": { "$type": "color", "$value": "rgba(18, 20, 23, 0.72)" }
+    }
+  },
+  "hostReference": {
+    "$description": "Reference-only host IM brand colors documented for conflict avoidance. Do NOT use directly as Workbench brand tokens.",
+    "feishuBlue": { "$type": "color", "$value": "#3370FF" },
+    "wechatGreen": { "$type": "color", "$value": "#07C160" },
+    "wecomBlue": { "$type": "color", "$value": "#2980FF" },
+    "whatsappGreen": { "$type": "color", "$value": "#25D366" },
+    "whatsappTeal": { "$type": "color", "$value": "#00A884" }
+  },
+  "wiring": {
+    "$description": "ISOLATED DOMAIN PALETTE for CAD, 2D/3D electrical layouts, and installer briefings ONLY. NEVER use in general UI cards, buttons, or status tones. Always pair color with conductor code (L1/L2/L3/N/PE) or line pattern. Extended by R17b in tokens/wiring-color.json.",
+    "gb_50303": {
+      "$description": "China national standard GB 50303-2015 & GB/T 6995.2 (default profile for domestic projects).",
+      "L1": {
+        "label": { "$type": "string", "$value": "L1 (A相)" },
+        "lightCanvas": { "$type": "color", "$value": "#9A6D00", "$description": "Safety yellow darkened for >= 4.5:1 on white paper" },
+        "darkCanvas": { "$type": "color", "$value": "#F5C542", "$description": "High-visibility safety yellow on dark CAD canvas" }
+      },
+      "L2": {
+        "label": { "$type": "string", "$value": "L2 (B相)" },
+        "lightCanvas": { "$type": "color", "$value": "#15803D" },
+        "darkCanvas": { "$type": "color", "$value": "#34C76F" }
+      },
+      "L3": {
+        "label": { "$type": "string", "$value": "L3 (C相 / 单相火线)" },
+        "lightCanvas": { "$type": "color", "$value": "#D93025" },
+        "darkCanvas": { "$type": "color", "$value": "#FF5A52" }
+      },
+      "N": {
+        "label": { "$type": "string", "$value": "N (零线)" },
+        "lightCanvas": { "$type": "color", "$value": "#1E7EC2", "$description": "Light/sky blue per GB 50303; distinct from brand deep indigo #2B4C7E" },
+        "darkCanvas": { "$type": "color", "$value": "#5AB2F5" }
+      },
+      "PE": {
+        "label": { "$type": "string", "$value": "PE (保护地线)" },
+        "pattern": { "$type": "string", "$value": "striped-green-yellow", "$description": "Mandatory alternating green/yellow stripe; never solid green or solid yellow" },
+        "primary": { "$type": "color", "$value": "#22A047" },
+        "stripe": { "$type": "color", "$value": "#F2C900" }
+      }
+    },
+    "iec_60445": {
+      "$description": "International standard IEC 60445:2021 (reserved profile for overseas projects; never mix with GB 50303 on the same drawing).",
+      "L1": {
+        "label": { "$type": "string", "$value": "L1 (Brown)" },
+        "lightCanvas": { "$type": "color", "$value": "#8B5A2B" },
+        "darkCanvas": { "$type": "color", "$value": "#C88A52" }
+      },
+      "L2": {
+        "label": { "$type": "string", "$value": "L2 (Black)" },
+        "lightCanvas": { "$type": "color", "$value": "#1F2329" },
+        "darkCanvas": { "$type": "color", "$value": "#CBD2DC", "$description": "Dark-canvas outline fallback with L2 tag" }
+      },
+      "L3": {
+        "label": { "$type": "string", "$value": "L3 (Grey)" },
+        "lightCanvas": { "$type": "color", "$value": "#6B7280" },
+        "darkCanvas": { "$type": "color", "$value": "#9CA3AF" }
+      },
+      "N": {
+        "label": { "$type": "string", "$value": "N (Blue)" },
+        "lightCanvas": { "$type": "color", "$value": "#1E7EC2" },
+        "darkCanvas": { "$type": "color", "$value": "#5AB2F5" }
+      },
+      "PE": {
+        "label": { "$type": "string", "$value": "PE (Green-Yellow)" },
+        "pattern": { "$type": "string", "$value": "striped-green-yellow" },
+        "primary": { "$type": "color", "$value": "#22A047" },
+        "stripe": { "$type": "color", "$value": "#F2C900" }
+      }
+    },
+    "system": {
+      "$description": "Strong vs weak current conduit/system differentiation (paired with line style).",
+      "strongPower": {
+        "label": { "$type": "string", "$value": "强电 (220V/380V)" },
+        "lineStyle": { "$type": "string", "$value": "solid" },
+        "lightCanvas": { "$type": "color", "$value": "#C93B2B" },
+        "darkCanvas": { "$type": "color", "$value": "#F06455" }
+      },
+      "weakPower": {
+        "label": { "$type": "string", "$value": "弱电 (网络/控制/安防)" },
+        "lineStyle": { "$type": "string", "$value": "dashed" },
+        "lightCanvas": { "$type": "color", "$value": "#0E7C9E" },
+        "darkCanvas": { "$type": "color", "$value": "#38B6D9" }
+      }
+    }
+  }
+}
