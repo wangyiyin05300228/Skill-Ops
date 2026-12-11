@@ -48,7 +48,7 @@
 ## Phase 5 — 质量维度
 
 - [x] R18 · **Jakob Nielsen** — 十大可用性启发式全面评审，输出问题清单并修订；以评审框架（七维度 + Web + 终端 + 现代维度 + 一句话清单）为骨架，产出完整评审表（每项映射规则 ID、通过标准、评分方法） → `23-review-rubric.md`（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`）
-- [ ] R19 · **无障碍专家** — WCAG 2.2 AA、读屏、色盲、适老化；终端：读屏、结构化输出、不只靠颜色（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `16-accessibility.md`
+- [x] R19 · **无障碍专家** — WCAG 2.2 AA、读屏、色盲、适老化；终端：读屏、结构化输出、不只靠颜色（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `16-accessibility.md`
 - [ ] R20 · **内容设计师** — 语气与文案、错误/空/加载状态文案、中英双语与本地化；不发明术语、帮助与示例、报错 = 原因 + 修复建议（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `17-content-i18n.md`
 - [ ] R21 · **隐私与信任设计师** — 权限申请、敏感数据、审计可见性；高危操作默认保护、敏感操作隔离（吸收 HUMAN FEEDBACK #2：见 `inputs/2026-12-10-ux-review-framework.md`） → `18-privacy-trust.md`
 
